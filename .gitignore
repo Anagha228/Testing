@@ -17,20 +17,22 @@ __pycache__/
 
 
 # Build artifacts
-/build/
-/bin/
+c/build/
+c/bin/
+c/lib/
+c/obj/
+
 # Build artifacts placed in lib/ should be ignored,
 # but ship the prebuilt reference libraries.
-lib/*
-!lib/libtree-linux-amd64.so
-!lib/libtree-linux-arm64.so
+# Ignore everything in c/lib
+c/lib/*
 
-# macOS debug symbols
-*.dSYM/
+# But allow the directory itself
+!c/lib/
 
-# Output and logs
-/output/
-results.csv
+# And allow the two shipped binaries
+!c/lib/libgraph-linux-amd64.so
+!c/lib/libgraph-linux-arm64.so
 
 
 # Test artifacts
@@ -53,8 +55,7 @@ env/
 # GitLab CI token-based clone URLs (just in case)
 *.token
 
-# Ignore test feedback pushed back to students
-feedback/
+
 
 # Temporary files
 *.bak
