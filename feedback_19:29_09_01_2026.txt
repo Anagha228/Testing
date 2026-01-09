@@ -1,0 +1,74 @@
+Evaluation of akulka01 for A0
+
+
+********************
+ *Grading Summary*
+ ********************
+
+Correct: 0/21.0
+Buggy_1: 0/10.0
+Buggy_2: 0/10.0
+Buggy_3: 0/10.0
+Buggy_4: 0/10.0
+Buggy_5: 0/10.0
+Buggy_6: 0/10.0
+Buggy_7: 0/10.0
+Buggy_8: 0/10.0
+Buggy_9: 0/10.0
+Total Score (before penalty): 0.0/100
+Late penalty: -0 mark(s). Adjusted grade: 0/100
+
+********************
+ *Grading Details*
+ ********************
+
+**************************************
+**Variant**: Correct Library
+Build failed for correct
+
+
+**************************************
+**Variant**: Buggy Library 1
+Build failed for buggy_1
+
+
+**************************************
+**Variant**: Buggy Library 2
+Build failed for buggy_2
+
+
+**************************************
+**Variant**: Buggy Library 3
+Build failed for buggy_3
+
+
+**************************************
+**Variant**: Buggy Library 4
+Build failed for buggy_4
+
+
+**************************************
+**Variant**: Buggy Library 5
+Build failed for buggy_5
+
+
+**************************************
+**Variant**: Buggy Library 6
+Build failed for buggy_6
+
+
+**************************************
+**Variant**: Buggy Library 7
+Build failed for buggy_7
+
+
+**************************************
+**Variant**: Buggy Library 8
+Build failed for buggy_8
+
+
+**************************************
+**Variant**: Buggy Library 9
+Build failed for buggy_9
+
+
