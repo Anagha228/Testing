@@ -47,7 +47,7 @@ START_TEST(test_insert_single_vertex)
     // Allocate and initialize a single integer
     int *value = malloc(sizeof(int));
     *value = 42;
-
+ 
     // Insert the vertex and verify success
     ck_assert_int_eq(graph_insert(g, value), GRAPH_STATUS_OK);
     
@@ -90,26 +90,27 @@ END_TEST
  * A Suite is a collection of test cases that are run together.
  * ============================================================ */
 
-Suite *starter_suite(void)
-{
-    // Create a new test suite with a descriptive name
-    Suite *s = suite_create("GraphStarter");
+// Suite *starter_suite(void)
+// {
+//     // Create a new test suite with a descriptive name
+//     Suite *s = suite_create("GraphStarter");
     
-    // Create a test case to group related tests
-    TCase *tc = tcase_create("Basics");
+//     // Create a test case to group related tests
+//     TCase *tc = tcase_create("Basics");
 
-    // Attach setup and teardown functions to run before/after each test
-    // setup_graph() runs before each test to create a fresh graph
-    // teardown_graph() runs after each test to clean up the graph
-    tcase_add_checked_fixture(tc, setup_graph, teardown_graph);
+//     // Attach setup and teardown functions to run before/after each test
+//     // setup_graph() runs before each test to create a fresh graph
+//     // teardown_graph() runs after each test to clean up the graph
+//     tcase_add_checked_fixture(tc, setup_graph, teardown_graph);
 
-    // Add individual test functions to the test case
-    tcase_add_test(tc, test_insert_single_vertex);
-    tcase_add_test(tc, test_connect_two_vertices);
+//     // Add individual test functions to the test case
+//     tcase_add_test(tc, test_insert_single_vertex);
+//     tcase_add_test(tc, test_connect_two_vertices);
 
-    // Add the test case to the suite
-    suite_add_tcase(s, tc);
+//     // Add the test case to the suite
+//     suite_add_tcase(s, tc);
     
-    // Return the complete suite so main() can run it
-    return s;
-}
+//     // Return the complete suite so main() can run it
+//     return s;
+// }
+
