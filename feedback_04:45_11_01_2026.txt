@@ -1,0 +1,109 @@
+Evaluation of akulka01 for A0
+
+
+********************
+ *Grading Summary*
+ ********************
+
+Correct: 8/21.0
+Buggy_1: 9.0/10.0
+Buggy_2: 9.0/10.0
+Buggy_3: 10.0/10.0
+Buggy_4: 10.0/10.0
+Buggy_5: 10.0/10.0
+Buggy_6: 0/10.0
+Buggy_7: 0/10.0
+Buggy_8: 0/10.0
+Buggy_9: 0/10.0
+Total Score (before penalty): 44.19/100
+Late penalty: -0 mark(s). Adjusted grade: 44.19/100
+
+********************
+ *Grading Details*
+ ********************
+
+**************************************
+**Variant**: Correct Library
+Activated 8 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+100%: Checks: 7, Failures: 0, Errors: 0
+
+**************************************
+**Variant**: Buggy Library 1
+Activated 7 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+85%: Checks: 7, Failures: 1, Errors: 0
+tests/myTests.c:98:F:Basics:test_insert_duplicate_vertices:0: Assertion 'graph_insert(g, b) == GRAPH_STATUS_DUPLICATE_PAYLOAD' failed: graph_insert(g, b) == 0, GRAPH_STATUS_DUPLICATE_PAYLOAD == 2
+
+**************************************
+**Variant**: Buggy Library 2
+Activated 7 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+85%: Checks: 7, Failures: 1, Errors: 0
+tests/myTests.c:121:F:Basics:test_duplicate_edges:0: Assertion 'graph_connect(g, a, b) == GRAPH_STATUS_DUPLICATE_EDGE' failed: graph_connect(g, a, b) == 0, GRAPH_STATUS_DUPLICATE_EDGE == 3
+
+**************************************
+**Variant**: Buggy Library 3
+Activated 8 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+85%: Checks: 7, Failures: 1, Errors: 0
+tests/myTests.c:173:F:Basics:test_get_neighbors:0: Assertion 'count == 2' failed: count == 3, 2 == 2
+
+**************************************
+**Variant**: Buggy Library 4
+Activated 8 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+85%: Checks: 7, Failures: 1, Errors: 0
+tests/myTests.c:174:F:Basics:test_get_neighbors:0: Assertion '*(int *)neighbors[0] == 30' failed: *(int *)neighbors[0] == 10, 30 == 30
+
+**************************************
+**Variant**: Buggy Library 5
+Activated 8 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+85%: Checks: 7, Failures: 1, Errors: 0
+tests/myTests.c:174:F:Basics:test_get_neighbors:0: Assertion '*(int *)neighbors[0] == 30' failed: *(int *)neighbors[0] == 20, 30 == 30
+
+**************************************
+**Variant**: Buggy Library 6
+Activated 8 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+100%: Checks: 7, Failures: 0, Errors: 0
+
+**************************************
+**Variant**: Buggy Library 7
+Activated 8 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+100%: Checks: 7, Failures: 0, Errors: 0
+
+**************************************
+**Variant**: Buggy Library 8
+Activated 8 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+100%: Checks: 7, Failures: 0, Errors: 0
+
+**************************************
+**Variant**: Buggy Library 9
+Activated 8 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+100%: Checks: 7, Failures: 0, Errors: 0
+
