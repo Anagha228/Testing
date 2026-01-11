@@ -46,7 +46,7 @@ typedef struct Graph Graph;
 /*
  * Create an empty graph.
  *
- * compare_fn:
+ * compare_fn: 
  *   Used to match payloads when adding edges or searching.
  *   Must not be NULL.
  *
