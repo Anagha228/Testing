@@ -195,6 +195,7 @@ START_TEST(test_get_neighbors_missing_arg){
     ck_assert_int_eq(graph_get_neighbors(g,a,&neighbors,NULL), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_get_neighbors(g,NULL,&neighbors,&count), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_get_neighbors(NULL,a,&neighbors,&count), GRAPH_STATUS_NULL_ARGUMENT);
+    ck_assert_int_eq(graph_get_neighbors(g, a, NULL, &count), GRAPH_STATUS_NULL_ARGUMENT);
 
 
 }
