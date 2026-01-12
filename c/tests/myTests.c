@@ -72,6 +72,8 @@ START_TEST(test_insert_duplicate_vertices){
     // Insert both vertices into the graph
     ck_assert_int_eq(graph_insert(g, a),GRAPH_STATUS_OK);
     ck_assert_int_eq(graph_insert(g, b),GRAPH_STATUS_DUPLICATE_PAYLOAD);
+    ck_assert_int_eq(graph_size(g),1);
+    
 
 }
 END_TEST
