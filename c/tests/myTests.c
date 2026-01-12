@@ -516,6 +516,36 @@ START_TEST(test_graph_disconnect){
 }
 END_TEST
 
+//TEST 22
+//check if graph_has_edge returns correctly
+START_TEST(test_graph_remove){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    int *d = malloc(sizeof(int));
+    *a = 20;
+    *b = 10;
+    *c = 5;
+    *d = 7;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_insert(g, c);
+
+    graph_connect(g, a, b);
+    graph_connect(g, b, c);
+
+    ck_assert_int_eq(graph_remove(g, b), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_remove(g, d), GRAPH_STATUS_NOT_FOUND);
+    ck_assert(!graph_has_edge(g, a, b));
+    ck_assert(!graph_has_edge(g, b, c));
+    ck_assert_int_eq(graph_remove(g, NULL), GRAPH_STATUS_NULL_ARGUMENT);
+    ck_assert_int_eq(graph_remove(NULL, c), GRAPH_STATUS_NULL_ARGUMENT);
+   
+}
+END_TEST
+
 Suite *myTests_suite(void)
 {
     // Create a new test suite with a descriptive name
@@ -549,6 +579,7 @@ Suite *myTests_suite(void)
     tcase_add_test(tc,test_graph_is_connected_true);
     tcase_add_test(tc,test_graph_is_connected_false);
     tcase_add_test(tc,test_graph_disconnect);
+    tcase_add_test(tc,test_graph_remove);
 
     // Add the test case to the suite
     suite_add_tcase(s, tc);
