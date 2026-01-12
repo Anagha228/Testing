@@ -124,7 +124,7 @@ START_TEST(test_duplicate_edges){
 END_TEST
 /* ============================================================
  * Test 5: g, from or to is empty 
- * Tests that graph_connect doesnt create duplicate edges
+ * Tests that graph_connect doesnt create empty
  * ============================================================ */
 
 START_TEST(test_Empty_edges){
@@ -145,7 +145,7 @@ START_TEST(test_Empty_edges){
 }
 END_TEST
 
-//TEST 5
+//TEST 6
 //testing if neighbors are correctly displayed 
 START_TEST(test_get_neighbors){
     int *a = malloc(sizeof(int));
@@ -177,7 +177,7 @@ START_TEST(test_get_neighbors){
 }
 END_TEST
 
-//TEST 6
+//TEST 7
 //check if graph_get_neighbors returns graph status not found if payload is missing
 START_TEST(test_get_neighbors_missing_vertices){
     int *a = malloc(sizeof(int));
@@ -202,8 +202,8 @@ START_TEST(test_get_neighbors_missing_vertices){
 }
 END_TEST
 
-//TEST 7
-//check if graph_get_neighbors returns graph status not found if payload is missing
+//TEST 8
+//check if graph_get_neighbors returns graph status not found if args are missing
 START_TEST(test_get_neighbors_missing_arg){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -228,10 +228,43 @@ START_TEST(test_get_neighbors_missing_arg){
 }
 END_TEST
 
+//TEST 9
+//check if graph size returns right things
+START_TEST(test_graph_size){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    *a = 20;
+    *b = 10;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+    graph_insert(g, b);
 
+    ck_assert_int_eq(graph_size(g), 2);
+    ck_assert_int_eq(graph_size(NULL), GRAPH_STATUS_OK );
+   
+}
+END_TEST
 
+//TEST 10
+//check if graph contains returns correctly
+START_TEST(test_graph_contains){
+   int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    *a = 20;
+    *b = 10;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
 
-Suite *starter_suite(void)
+    ck_assert(graph_contains(g,a));
+    ck_assert(!graph_contains(g,b));
+    ck_assert(!graph_contains(g,NULL));
+   
+}
+END_TEST
+
+Suite *myTests_suite(void)
 {
     // Create a new test suite with a descriptive name
     Suite *s = suite_create("GraphStarter");
@@ -249,9 +282,12 @@ Suite *starter_suite(void)
     tcase_add_test(tc, test_connect_two_vertices);
     tcase_add_test(tc,test_insert_duplicate_vertices);
     tcase_add_test(tc,test_duplicate_edges);
+    tcase_add_test(tc,test_Empty_edges);
     tcase_add_test(tc,test_get_neighbors);
     tcase_add_test(tc,test_get_neighbors_missing_vertices);
     tcase_add_test(tc,test_get_neighbors_missing_arg);
+    tcase_add_test(tc,test_graph_size);
+    tcase_add_test(tc,test_graph_contains);
 
 
     // Add the test case to the suite
