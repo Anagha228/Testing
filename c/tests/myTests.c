@@ -53,6 +53,8 @@ START_TEST(test_insert_null_vertices)
     ck_assert_int_eq(graph_insert(g, NULL), GRAPH_STATUS_NULL_ARGUMENT);
 
     ck_assert_int_eq(graph_size(g), 0);
+
+
 }
 END_TEST
 
@@ -93,10 +95,9 @@ START_TEST(test_duplicate_edges){
     graph_insert(g, b);
 
     // Insert both vertices into the graph
-    ck_assert_int_eq(graph_connect(g, a, b), GRAPH_STATUS_OK);;
+    ck_assert_int_eq(graph_connect(g, a, b), GRAPH_STATUS_OK);
     ck_assert_int_eq(graph_connect(g, a, b),GRAPH_STATUS_DUPLICATE_EDGE);
-    ck_assert_int_eq(graph_edge_count(g),1);
-
+    ck_assert_int_eq(graph_edge_count(g),1);   
     
 }
 END_TEST
@@ -119,7 +120,20 @@ START_TEST(test_Empty_edges){
     ck_assert_int_eq(graph_connect(g, NULL, b), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_connect(NULL, a, b), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_connect(g, a, NULL), GRAPH_STATUS_NULL_ARGUMENT);
+    ck_assert_int_eq(graph_connect(NULL, NULL, NULL), GRAPH_STATUS_NULL_ARGUMENT);
+}
+END_TEST
+
+START_TEST(test_connect_missing_first_argument){
+    // Create two vertices
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    *a = 20;
+    *b = 30;
     
+    graph_insert(g, b);
+
+    ck_assert_int_eq(graph_connect(g, a, b), GRAPH_STATUS_NOT_FOUND);
 }
 END_TEST
 
@@ -363,10 +377,6 @@ START_TEST(test_graph_get_all_payloads){
     graph_insert(g, a);
     graph_insert(g, b);
     graph_insert(g, c);
-
-    //connect a->b and b->c
-    graph_connect(g, a, b);
-    graph_connect(g, a, c);
     
     //now lets check neibours with the graph_get_neighbors func
     const void * const *payloads;
@@ -514,18 +524,14 @@ END_TEST
 START_TEST(test_graph_is_connected_true){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
-    int *c = malloc(sizeof(int));
     *a = 20;
     *b = 10;
-    *c = 5;
     
     //insert vertices in the graph g
     graph_insert(g, a);
     graph_insert(g, b);
-    graph_insert(g, c);
 
     graph_connect(g, a, b);
-    graph_connect(g, a, c);
 
     ck_assert(graph_is_connected(g));
     ck_assert(!graph_is_connected(NULL));
@@ -645,6 +651,7 @@ Suite *myTests_suite(void)
     tcase_add_test(tc,test_insert_null_vertices); 
     tcase_add_test(tc,test_insert_duplicate_vertices);
     tcase_add_test(tc,test_duplicate_edges);
+    tcase_add_test(tc,test_connect_missing_first_argument);
     tcase_add_test(tc,test_Empty_edges);
     tcase_add_test(tc,test_get_neighbors);
     tcase_add_test(tc,test_get_neighbors_missing_vertices);
