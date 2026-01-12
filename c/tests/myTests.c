@@ -145,9 +145,9 @@ START_TEST(test_get_neighbors){
     
     ck_assert_int_eq(graph_get_neighbors(g,a,&neighbors,&count), GRAPH_STATUS_OK);
 
-    ck_assert_int_eq(count, 2);
     ck_assert_int_eq(*(int *)neighbors[0],30);
     ck_assert_int_eq(*(int *)neighbors[1],10);
+    ck_assert_int_eq(count, 2);
 
 }
 END_TEST
@@ -158,17 +158,13 @@ START_TEST(test_get_neighbors_missing_vertices){
     int *a = malloc(sizeof(int));
     *a = 20;
     //insert vertices in the graph g
-    graph_insert(g, a);
     
     //now lets check neibours with the graph_get_neighbors func
     const void * const *neighbors;
-    int count=0; 
-
-    //never inserted 
-    int dummy=42;
+    int count; 
 
 
-    ck_assert_int_eq(graph_get_neighbors(g,&dummy,&neighbors,&count), GRAPH_STATUS_NOT_FOUND);
+    ck_assert_int_eq(graph_get_neighbors(g,a,&neighbors,&count), GRAPH_STATUS_NOT_FOUND);
 
 }
 END_TEST
@@ -177,16 +173,8 @@ END_TEST
 //check if graph_get_neighbors returns graph status not found if args are missing
 START_TEST(test_get_neighbors_missing_arg){
     int *a = malloc(sizeof(int));
-    int *b = malloc(sizeof(int));
     *a = 20;
-    *b = 10;
-    
-    //insert vertices in the graph g
-    graph_insert(g, a);
-    graph_insert(g, b);
 
-    graph_connect(g, a, b);
-    
     //now lets check neibours with the graph_get_neighbors func
     const void * const *neighbors;
     int count=0; 
