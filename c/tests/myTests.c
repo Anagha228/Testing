@@ -369,9 +369,9 @@ START_TEST(test_graph_get_all_payloads){
     ck_assert_int_eq(graph_get_all_payloads(g,&payloads,&count), GRAPH_STATUS_OK);
 
     ck_assert_int_eq(count, 3);
-    // ck_assert_int_eq(*(int *)payloads[0],20);
-    // ck_assert_int_eq(*(int *)payloads[1],30);
-    // ck_assert_int_eq(*(int *)payloads[2],10);
+    ck_assert_int_eq(*(int *)payloads[0],20);
+    ck_assert_int_eq(*(int *)payloads[1],30);
+    ck_assert_int_eq(*(int *)payloads[2],10);
 
     ck_assert_int_eq(graph_get_all_payloads(NULL,&payloads,&count), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_get_all_payloads(g,NULL,&count), GRAPH_STATUS_NULL_ARGUMENT);
@@ -417,6 +417,22 @@ START_TEST(test_graph_reachable){
     ck_assert(!graph_reachable(g, b, NULL));
     ck_assert(!graph_reachable(g, NULL, a));
     ck_assert(!graph_reachable(NULL, c, b));
+   
+}
+END_TEST
+
+//TEST 17
+//check if graph_reachable returns correctly
+START_TEST(test_graph_reachable_itself){
+    int *a = malloc(sizeof(int));
+    *a = 20;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+
+    graph_connect(g, a, a);
+ 
+    ck_assert(graph_reachable(g, a, a));
    
 }
 END_TEST
@@ -622,6 +638,7 @@ Suite *myTests_suite(void)
     tcase_add_test(tc,test_graph_get_all_payloads);
     tcase_add_test(tc,test_graph_get_all_payloads_empty);
     tcase_add_test(tc,test_graph_reachable);
+    tcase_add_test(tc,test_graph_reachable_itself);
     tcase_add_test(tc,test_graph_has_cycle_true);
     tcase_add_test(tc,test_graph_has_cycle_false);
     tcase_add_test(tc,test_graph_has_cycle_single);
