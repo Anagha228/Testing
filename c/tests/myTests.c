@@ -269,13 +269,29 @@ START_TEST(test_graph_has_edge){
     graph_insert(g, c);
 
     graph_connect(g, a, b);
-    graph_connect(g, a, c);
+    graph_connect(g, b, c);
 
     ck_assert(graph_has_edge(g, a, b));
-    ck_assert(!graph_has_edge(g, c, b));
+    ck_assert(!graph_has_edge(g, a, c));
     ck_assert(!graph_has_edge(g, NULL, b));
     ck_assert(!graph_has_edge(g, c, NULL));
     ck_assert(!graph_has_edge(NULL, c, b));
+   
+}
+END_TEST
+
+//TEST 13
+//check if graph_has_edge returns correctly
+START_TEST(test_graph_has_edge_missing){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    *a = 20;
+    *b = 10;
+    //insert vertices in the graph g
+    graph_insert(g, a);
+
+    ck_assert(!graph_has_edge(g, a, b));
+
    
 }
 END_TEST
@@ -637,6 +653,7 @@ Suite *myTests_suite(void)
     tcase_add_test(tc,test_graph_contains);
     tcase_add_test(tc,test_graph_outdegree);
     tcase_add_test(tc,test_graph_has_edge);
+    tcase_add_test(tc,test_graph_has_edge_missing);
     tcase_add_test(tc,test_graph_indegree);
     tcase_add_test(tc,test_graph_edge_count);
     tcase_add_test(tc,test_graph_get_all_payloads);
