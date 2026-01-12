@@ -37,10 +37,28 @@ static void teardown_graph(void)
     g = NULL;
 }
 
+/* ============================================================
+ * Test 3: Inserting a null stuff
+ * Tests that graph_insert successfully gives null status 
+ * ============================================================ */
 
+START_TEST(test_insert_null_vertices)
+{
+    // Allocate and initialize a single integer
+    int *value = malloc(sizeof(int));
+    *value = 42;
+ 
+    // Insert the vertex and verify null
+    ck_assert_int_eq(graph_insert(NULL, value), GRAPH_STATUS_NULL_ARGUMENT);
+    ck_assert_int_eq(graph_insert(g, NULL), GRAPH_STATUS_NULL_ARGUMENT);
+
+    ck_assert_int_eq(graph_size(g), 0);
+    free(value);   
+}
+END_TEST
 
 /* ============================================================
- * Test 3: Insert Duplicate vertices
+ * Test 4: Insert Duplicate vertices
  * Tests that graph insert doesnt create duplicate vertices
  * ============================================================ */
 
@@ -60,7 +78,7 @@ START_TEST(test_insert_duplicate_vertices){
 END_TEST
 
 /* ============================================================
- * Test 4: Insert Duplicate edges
+ * Test 5: Insert Duplicate edges
  * Tests that graph_connect doesnt create duplicate edges
  * ============================================================ */
 
@@ -81,7 +99,7 @@ START_TEST(test_duplicate_edges){
 }
 END_TEST
 /* ============================================================
- * Test 5: g, from or to is empty 
+ * Test 6: g, from or to is empty 
  * Tests that graph_connect doesnt create empty
  * ============================================================ */
 
@@ -103,7 +121,7 @@ START_TEST(test_Empty_edges){
 }
 END_TEST
 
-//TEST 6
+//TEST 7
 //testing if neighbors are correctly displayed 
 START_TEST(test_get_neighbors){
     int *a = malloc(sizeof(int));
@@ -135,7 +153,7 @@ START_TEST(test_get_neighbors){
 }
 END_TEST
 
-//TEST 7
+//TEST 8
 //check if graph_get_neighbors returns graph status not found if payload is missing
 START_TEST(test_get_neighbors_missing_vertices){
     int *a = malloc(sizeof(int));
@@ -160,7 +178,7 @@ START_TEST(test_get_neighbors_missing_vertices){
 }
 END_TEST
 
-//TEST 8
+//TEST 9
 //check if graph_get_neighbors returns graph status not found if args are missing
 START_TEST(test_get_neighbors_missing_arg){
     int *a = malloc(sizeof(int));
@@ -186,7 +204,7 @@ START_TEST(test_get_neighbors_missing_arg){
 }
 END_TEST
 
-//TEST 9
+//TEST 10
 //check if graph size returns right things
 START_TEST(test_graph_size){
     int *a = malloc(sizeof(int));
@@ -204,7 +222,7 @@ START_TEST(test_graph_size){
 }
 END_TEST
 
-//TEST 10
+//TEST 11
 //check if graph contains returns correctly
 START_TEST(test_graph_contains){
    int *a = malloc(sizeof(int));
@@ -222,7 +240,7 @@ START_TEST(test_graph_contains){
 }
 END_TEST
 
-//TEST 11
+//TEST 12
 //check if graph outdegree returns correctly
 START_TEST(test_graph_outdegree){
     int *a = malloc(sizeof(int));
@@ -248,7 +266,7 @@ START_TEST(test_graph_outdegree){
 }
 END_TEST
 
-//TEST 12
+//TEST 13
 //check if graph_has_edge returns correctly
 START_TEST(test_graph_has_edge){
     int *a = malloc(sizeof(int));
@@ -275,7 +293,7 @@ START_TEST(test_graph_has_edge){
 }
 END_TEST
 
-//TEST 13
+//TEST 14
 //check if graph_indegree returns correctly
 START_TEST(test_graph_indegree){
     int *a = malloc(sizeof(int));
@@ -301,7 +319,7 @@ START_TEST(test_graph_indegree){
 }
 END_TEST
 
-//TEST 14
+//TEST 15
 //check if graph_edge_count returns correctly
 START_TEST(test_graph_edge_count){
     int *a = malloc(sizeof(int));
@@ -328,7 +346,7 @@ START_TEST(test_graph_edge_count){
 }
 END_TEST
 
-//TEST 15
+//TEST 16
 //testing if all payloads are correctly displayed  
 START_TEST(test_graph_get_all_payloads){
     int *a = malloc(sizeof(int));
@@ -366,6 +384,18 @@ START_TEST(test_graph_get_all_payloads){
 END_TEST
 
 //TEST 16
+//testing if all payloads are correctly displayed  
+START_TEST(test_graph_get_all_payloads_empty){
+    
+    const void * const *payloads;
+    int count; 
+   
+    ck_assert_int_eq(graph_get_all_payloads(g,&payloads,&count), GRAPH_STATUS_OK);
+
+}
+END_TEST
+
+//TEST 17
 //check if graph_reachable returns correctly
 START_TEST(test_graph_reachable){
     int *a = malloc(sizeof(int));
@@ -382,9 +412,10 @@ START_TEST(test_graph_reachable){
 
     graph_connect(g, b, a);
     graph_connect(g, c, a);
-
+    graph_connect(g, a, b);
     ck_assert(graph_reachable(g, b, a));
-    ck_assert(!graph_reachable(g, c, b));
+    ck_assert(graph_reachable(g, c, b));
+    ck_assert(!graph_reachable(g, b, c));
     ck_assert(!graph_reachable(g, b, NULL));
     ck_assert(!graph_reachable(g, NULL, a));
     ck_assert(!graph_reachable(NULL, c, b));
@@ -392,7 +423,7 @@ START_TEST(test_graph_reachable){
 }
 END_TEST
 
-//TEST 17
+//TEST 18
 //check if graph_has_cycle returns correctly
 START_TEST(test_graph_has_cycle_true){
     int *a = malloc(sizeof(int));
@@ -417,7 +448,7 @@ START_TEST(test_graph_has_cycle_true){
 }
 END_TEST
 
-//TEST 18
+//TEST 19
 //check if graph_has_cycle returns correctly
 START_TEST(test_graph_has_cycle_false){
     int *a = malloc(sizeof(int));
@@ -441,7 +472,24 @@ START_TEST(test_graph_has_cycle_false){
 }
 END_TEST
 
-//TEST 19
+//TEST 18
+//check if graph_has_cycle returns correctly
+START_TEST(test_graph_has_cycle_single){
+    int *a = malloc(sizeof(int));
+    *a = 20;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+
+    graph_connect(g, a, a);
+
+    ck_assert(graph_has_cycle(g));
+    ck_assert(!graph_has_cycle(NULL));
+   
+}
+END_TEST
+
+//TEST 20
 //check if graph_is_connected returns correctly
 START_TEST(test_graph_is_connected_true){
     int *a = malloc(sizeof(int));
@@ -465,7 +513,7 @@ START_TEST(test_graph_is_connected_true){
 }
 END_TEST
 
-//TEST 20
+//TEST 22
 //check if graph_is_connected returns correctly
 START_TEST(test_graph_is_connected_false){
     int *a = malloc(sizeof(int));
@@ -486,7 +534,7 @@ START_TEST(test_graph_is_connected_false){
 }
 END_TEST
 
-//TEST 21
+//TEST 23
 //check if graph_has_edge returns correctly
 START_TEST(test_graph_disconnect){
     int *a = malloc(sizeof(int));
@@ -516,7 +564,7 @@ START_TEST(test_graph_disconnect){
 }
 END_TEST
 
-//TEST 22
+//TEST 24
 //check if graph_has_edge returns correctly
 START_TEST(test_graph_remove){
     int *a = malloc(sizeof(int));
@@ -560,6 +608,7 @@ Suite *myTests_suite(void)
     tcase_add_checked_fixture(tc, setup_graph, teardown_graph);
 
     // Add individual test functions to the test case
+    tcase_add_test(tc,test_insert_null_vertices); 
     tcase_add_test(tc,test_insert_duplicate_vertices);
     tcase_add_test(tc,test_duplicate_edges);
     tcase_add_test(tc,test_Empty_edges);
@@ -573,9 +622,11 @@ Suite *myTests_suite(void)
     tcase_add_test(tc,test_graph_indegree);
     tcase_add_test(tc,test_graph_edge_count);
     tcase_add_test(tc,test_graph_get_all_payloads);
+    tcase_add_test(tc,test_graph_get_all_payloads_empty);
     tcase_add_test(tc,test_graph_reachable);
     tcase_add_test(tc,test_graph_has_cycle_true);
     tcase_add_test(tc,test_graph_has_cycle_false);
+    tcase_add_test(tc,test_graph_has_cycle_single);
     tcase_add_test(tc,test_graph_is_connected_true);
     tcase_add_test(tc,test_graph_is_connected_false);
     tcase_add_test(tc,test_graph_disconnect);
