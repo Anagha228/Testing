@@ -441,6 +441,80 @@ START_TEST(test_graph_has_cycle_false){
 }
 END_TEST
 
+//TEST 19
+//check if graph_is_connected returns correctly
+START_TEST(test_graph_is_connected_true){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    *a = 20;
+    *b = 10;
+    *c = 5;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_insert(g, c);
+
+    graph_connect(g, a, b);
+    graph_connect(g, a, c);
+
+    ck_assert(graph_is_connected(g));
+    ck_assert(!graph_is_connected(NULL));
+   
+}
+END_TEST
+
+//TEST 20
+//check if graph_is_connected returns correctly
+START_TEST(test_graph_is_connected_false){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    *a = 20;
+    *b = 10;
+    *c = 5;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_insert(g, c);
+
+    ck_assert(!graph_is_connected(g));
+    ck_assert(!graph_is_connected(NULL));
+   
+}
+END_TEST
+
+//TEST 21
+//check if graph_has_edge returns correctly
+START_TEST(test_graph_disconnect){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    int *d = malloc(sizeof(int));
+    *a = 20;
+    *b = 10;
+    *c = 5;
+    *d = 7;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_insert(g, c);
+
+    graph_connect(g, a, b);
+    graph_connect(g, a, c);
+
+    ck_assert_int_eq(graph_disconnect(g, a, b), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_disconnect(g, c, b), GRAPH_STATUS_NOT_FOUND);
+    ck_assert_int_eq(graph_disconnect(g, d, b), GRAPH_STATUS_NOT_FOUND);
+    ck_assert_int_eq(graph_disconnect(g, NULL, b), GRAPH_STATUS_NULL_ARGUMENT);
+    ck_assert_int_eq(graph_disconnect(g, c, NULL), GRAPH_STATUS_NULL_ARGUMENT);
+    ck_assert_int_eq(graph_disconnect(NULL, c, b), GRAPH_STATUS_NULL_ARGUMENT);
+   
+}
+END_TEST
 
 Suite *myTests_suite(void)
 {
@@ -472,6 +546,9 @@ Suite *myTests_suite(void)
     tcase_add_test(tc,test_graph_reachable);
     tcase_add_test(tc,test_graph_has_cycle_true);
     tcase_add_test(tc,test_graph_has_cycle_false);
+    tcase_add_test(tc,test_graph_is_connected_true);
+    tcase_add_test(tc,test_graph_is_connected_false);
+    tcase_add_test(tc,test_graph_disconnect);
 
     // Add the test case to the suite
     suite_add_tcase(s, tc);
