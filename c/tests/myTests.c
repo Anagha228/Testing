@@ -73,7 +73,6 @@ START_TEST(test_insert_duplicate_vertices){
     ck_assert_int_eq(graph_insert(g, a),GRAPH_STATUS_OK);
     ck_assert_int_eq(graph_insert(g, b),GRAPH_STATUS_DUPLICATE_PAYLOAD);
 
-    free(b);
 }
 END_TEST
 
