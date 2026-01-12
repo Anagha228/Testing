@@ -11,7 +11,7 @@ int main(void) {
     // Array of test suites to run. Add more suites to the array as you write them.
     Suite *suites[] = { starter_suite(), NULL };
     Suite *suites[] = { myTests_suite(), NULL };
-
+    //hello
     // The test runner must be created with an initial suite (cannot start empty),
     // so we use the first suite in the array to initialize it.
     SRunner *runner = srunner_create(suites[0]);
