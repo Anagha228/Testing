@@ -538,6 +538,20 @@ START_TEST(test_graph_is_connected_false){
 }
 END_TEST
 
+//TEST 22
+//check if graph_is_connected returns correctly
+START_TEST(test_graph_is_connected_false_single){
+    int *a = malloc(sizeof(int));
+    *a = 20;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+
+    ck_assert(graph_is_connected(g));
+   
+}
+END_TEST
+
 //TEST 23
 //check if graph_has_edge returns correctly
 START_TEST(test_graph_disconnect){
@@ -634,6 +648,7 @@ Suite *myTests_suite(void)
     tcase_add_test(tc,test_graph_has_cycle_single);
     tcase_add_test(tc,test_graph_is_connected_true);
     tcase_add_test(tc,test_graph_is_connected_false);
+    tcase_add_test(tc,test_graph_is_connected_false_single);
     tcase_add_test(tc,test_graph_disconnect);
     tcase_add_test(tc,test_graph_remove);
 
