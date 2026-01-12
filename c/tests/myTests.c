@@ -604,7 +604,7 @@ START_TEST(test_graph_remove){
     ck_assert(!graph_has_edge(g, b, c));
     ck_assert_int_eq(graph_remove(g, NULL), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_remove(NULL, c), GRAPH_STATUS_NULL_ARGUMENT);
-   
+    ck_assert_int_eq(graph_edge_count(g), 0);
 }
 END_TEST
 
