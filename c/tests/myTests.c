@@ -610,17 +610,38 @@ START_TEST(test_graph_disconnect){
     graph_insert(g, c);
 
     graph_connect(g, a, b);
-    graph_connect(g, a, c);
+
+    ck_assert_int_eq(graph_edge_count(g), 1);
 
     ck_assert_int_eq(graph_disconnect(g, a, b), GRAPH_STATUS_OK);
+
+    ck_assert_int_eq(graph_edge_count(g), 0);
+    ck_assert_int_eq(graph_disconnect(g, a, b), GRAPH_STATUS_NOT_FOUND);
+
     ck_assert_int_eq(graph_disconnect(g, c, b), GRAPH_STATUS_NOT_FOUND);
     ck_assert_int_eq(graph_disconnect(g, d, b), GRAPH_STATUS_NOT_FOUND);
     ck_assert_int_eq(graph_disconnect(g, NULL, b), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_disconnect(g, c, NULL), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_disconnect(NULL, c, b), GRAPH_STATUS_NULL_ARGUMENT);
-    ck_assert_int_eq(graph_edge_count(g), 1);
-    
    
+}
+END_TEST
+
+START_TEST(test_graph_disconnect_directed_only)
+{
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    *a = 1;
+    *b = 2;
+
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_connect(g, a, b);
+    graph_connect(g, b, a);
+
+    ck_assert_int_eq(graph_disconnect(g, a, b), GRAPH_STATUS_OK);
+    ck_assert(!graph_has_edge(g, a, b));
+    ck_assert(graph_has_edge(g, b, a));
 }
 END_TEST
 
@@ -709,6 +730,7 @@ Suite *myTests_suite(void)
     tcase_add_test(tc,test_graph_is_connected_false);
     tcase_add_test(tc,test_graph_is_connected_false_single);
     tcase_add_test(tc,test_graph_disconnect);
+    tcase_add_test(tc,test_graph_disconnect_directed_only);
     tcase_add_test(tc,test_graph_disconnect_twice);
     tcase_add_test(tc,test_graph_remove);
 
