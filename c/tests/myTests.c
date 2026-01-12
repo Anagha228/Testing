@@ -264,6 +264,112 @@ START_TEST(test_graph_contains){
 }
 END_TEST
 
+//TEST 11
+//check if graph outdegree returns correctly
+START_TEST(test_graph_outdegree){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    *a = 20;
+    *b = 10;
+    *c = 5;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_insert(g, c);
+
+    graph_connect(g, a, b);
+    graph_connect(g, a, c);
+
+    ck_assert_int_eq(graph_outdegree(g, a), 2);
+    ck_assert_int_eq(graph_outdegree(g, b), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_outdegree(g, NULL), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_outdegree(NULL, c), GRAPH_STATUS_OK);
+   
+}
+END_TEST
+
+//TEST 12
+//check if graph_has_edge returns correctly
+START_TEST(test_graph_has_edge){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    *a = 20;
+    *b = 10;
+    *c = 5;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_insert(g, c);
+
+    graph_connect(g, a, b);
+    graph_connect(g, a, c);
+
+    ck_assert(graph_has_edge(g, a, b));
+    ck_assert(!graph_has_edge(g, c, b));
+    ck_assert(!graph_has_edge(g, NULL, b));
+    ck_assert(!graph_has_edge(g, c, NULL));
+    ck_assert(!graph_has_edge(NULL, c, b));
+   
+}
+END_TEST
+
+//TEST 13
+//check if graph_indegree returns correctly
+START_TEST(test_graph_indegree){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    *a = 20;
+    *b = 10;
+    *c = 5;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_insert(g, c);
+
+    graph_connect(g, b, a);
+    graph_connect(g, c, a);
+
+    ck_assert_int_eq(graph_indegree(g, a), 2);
+    ck_assert_int_eq(graph_indegree(g, b), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_indegree(g, NULL), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_indegree(NULL, c), GRAPH_STATUS_OK);
+   
+}
+END_TEST
+
+//TEST 14
+//check if graph_edge_count returns correctly
+START_TEST(test_graph_edge_count){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    *a = 20;
+    *b = 10;
+    *c = 5;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_insert(g, c);
+
+    ck_assert_int_eq(graph_edge_count(g),  GRAPH_STATUS_OK);
+
+    graph_connect(g, b, a);
+    graph_connect(g, c, a);
+    graph_connect(g, c, b);
+
+    ck_assert_int_eq(graph_edge_count(g), 3);
+    ck_assert_int_eq(graph_edge_count(NULL), GRAPH_STATUS_OK);
+   
+}
+END_TEST
+
 Suite *myTests_suite(void)
 {
     // Create a new test suite with a descriptive name
@@ -288,7 +394,10 @@ Suite *myTests_suite(void)
     tcase_add_test(tc,test_get_neighbors_missing_arg);
     tcase_add_test(tc,test_graph_size);
     tcase_add_test(tc,test_graph_contains);
-
+    tcase_add_test(tc,test_graph_outdegree);
+    tcase_add_test(tc,test_graph_has_edge);
+    tcase_add_test(tc,test_graph_indegree);
+    tcase_add_test(tc,test_graph_edge_count);
 
     // Add the test case to the suite
     suite_add_tcase(s, tc);
