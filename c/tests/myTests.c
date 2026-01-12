@@ -53,7 +53,6 @@ START_TEST(test_insert_null_vertices)
     ck_assert_int_eq(graph_insert(g, NULL), GRAPH_STATUS_NULL_ARGUMENT);
 
     ck_assert_int_eq(graph_size(g), 0);
-    free(value);   
 }
 END_TEST
 
@@ -73,7 +72,7 @@ START_TEST(test_insert_duplicate_vertices){
     ck_assert_int_eq(graph_insert(g, a),GRAPH_STATUS_OK);
     ck_assert_int_eq(graph_insert(g, b),GRAPH_STATUS_DUPLICATE_PAYLOAD);
     ck_assert_int_eq(graph_size(g),1);
-    
+
 
 }
 END_TEST
@@ -96,6 +95,8 @@ START_TEST(test_duplicate_edges){
     // Insert both vertices into the graph
     ck_assert_int_eq(graph_connect(g, a, b), GRAPH_STATUS_OK);;
     ck_assert_int_eq(graph_connect(g, a, b),GRAPH_STATUS_DUPLICATE_EDGE);
+    ck_assert_int_eq(graph_edge_count(g),1);
+
     
 }
 END_TEST
