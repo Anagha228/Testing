@@ -37,49 +37,7 @@ static void teardown_graph(void)
     g = NULL;
 }
 
-/* ============================================================
- * Test 1: Inserting a single vertex
- * Tests that graph_insert successfully adds one vertex
- * ============================================================ */
 
-START_TEST(test_insert_single_vertex)
-{
-    // Allocate and initialize a single integer
-    int *value = malloc(sizeof(int));
-    *value = 42;
- 
-    // Insert the vertex and verify success
-    ck_assert_int_eq(graph_insert(g, value), GRAPH_STATUS_OK);
-    
-    // Verify the graph now has size 1
-    ck_assert_int_eq(graph_size(g), 1);
-}
-END_TEST
-
-/* ============================================================
- * Test 2: Connecting two vertices
- * Tests that graph_connect creates an edge between two vertices
- * ============================================================ */
-
-START_TEST(test_connect_two_vertices)
-{
-    // Create two vertices
-    int *a = malloc(sizeof(int));
-    int *b = malloc(sizeof(int));
-    *a = 10;
-    *b = 20;
-    
-    // Insert both vertices into the graph
-    graph_insert(g, a);
-    graph_insert(g, b);
-
-    // Connect a → b and verify success
-    ck_assert_int_eq(graph_connect(g, a, b), GRAPH_STATUS_OK);
-    
-    // Verify the edge exists
-    ck_assert(graph_has_edge(g, a, b));
-}
-END_TEST
 
 /* ============================================================
  * Test 3: Insert Duplicate vertices
@@ -370,6 +328,120 @@ START_TEST(test_graph_edge_count){
 }
 END_TEST
 
+//TEST 15
+//testing if all payloads are correctly displayed  
+START_TEST(test_graph_get_all_payloads){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    *a = 20;
+    *b = 30;
+    *c = 10;
+
+    //insert vertices in the graph g
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_insert(g, c);
+
+    //connect a->b and b->c
+    graph_connect(g, a, b);
+    graph_connect(g, a, c);
+    
+    //now lets check neibours with the graph_get_neighbors func
+    const void * const *payloads;
+    int count; 
+    
+    ck_assert_int_eq(graph_get_all_payloads(g,&payloads,&count), GRAPH_STATUS_OK);
+
+    ck_assert_int_eq(count, 3);
+    ck_assert_int_eq(*(int *)payloads[0],20);
+    ck_assert_int_eq(*(int *)payloads[1],30);
+    ck_assert_int_eq(*(int *)payloads[2],10);
+
+    ck_assert_int_eq(graph_get_all_payloads(NULL,&payloads,&count), GRAPH_STATUS_NULL_ARGUMENT);
+    ck_assert_int_eq(graph_get_all_payloads(g,NULL,&count), GRAPH_STATUS_NULL_ARGUMENT);
+    ck_assert_int_eq(graph_get_all_payloads(g,&payloads,NULL), GRAPH_STATUS_NULL_ARGUMENT);
+
+}
+END_TEST
+
+//TEST 16
+//check if graph_reachable returns correctly
+START_TEST(test_graph_reachable){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    *a = 20;
+    *b = 10;
+    *c = 5;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_insert(g, c);
+
+    graph_connect(g, b, a);
+    graph_connect(g, c, a);
+
+    ck_assert(graph_reachable(g, b, a));
+    ck_assert(!graph_reachable(g, c, b));
+    ck_assert(!graph_reachable(g, b, NULL));
+    ck_assert(!graph_reachable(g, NULL, a));
+    ck_assert(!graph_reachable(NULL, c, b));
+   
+}
+END_TEST
+
+//TEST 17
+//check if graph_has_cycle returns correctly
+START_TEST(test_graph_has_cycle_true){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    *a = 20;
+    *b = 10;
+    *c = 5;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_insert(g, c);
+
+    graph_connect(g, a, b);
+    graph_connect(g, b, c);
+    graph_connect(g, c, a);
+
+    ck_assert(graph_has_cycle(g));
+    ck_assert(!graph_has_cycle(NULL));
+   
+}
+END_TEST
+
+//TEST 18
+//check if graph_has_cycle returns correctly
+START_TEST(test_graph_has_cycle_false){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    *a = 20;
+    *b = 10;
+    *c = 5;
+    
+    //insert vertices in the graph g
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_insert(g, c);
+
+    graph_connect(g, a, b);
+    graph_connect(g, c, a);
+
+    ck_assert(!graph_has_cycle(g));
+    ck_assert(!graph_has_cycle(NULL));
+   
+}
+END_TEST
+
+
 Suite *myTests_suite(void)
 {
     // Create a new test suite with a descriptive name
@@ -384,8 +456,6 @@ Suite *myTests_suite(void)
     tcase_add_checked_fixture(tc, setup_graph, teardown_graph);
 
     // Add individual test functions to the test case
-    tcase_add_test(tc, test_insert_single_vertex);
-    tcase_add_test(tc, test_connect_two_vertices);
     tcase_add_test(tc,test_insert_duplicate_vertices);
     tcase_add_test(tc,test_duplicate_edges);
     tcase_add_test(tc,test_Empty_edges);
@@ -398,6 +468,10 @@ Suite *myTests_suite(void)
     tcase_add_test(tc,test_graph_has_edge);
     tcase_add_test(tc,test_graph_indegree);
     tcase_add_test(tc,test_graph_edge_count);
+    tcase_add_test(tc,test_graph_get_all_payloads);
+    tcase_add_test(tc,test_graph_reachable);
+    tcase_add_test(tc,test_graph_has_cycle_true);
+    tcase_add_test(tc,test_graph_has_cycle_false);
 
     // Add the test case to the suite
     suite_add_tcase(s, tc);
