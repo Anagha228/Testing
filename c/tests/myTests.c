@@ -519,6 +519,24 @@ START_TEST(test_graph_has_cycle_single){
 }
 END_TEST
 
+START_TEST(test_graph_has_cycle_indirect) {
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    *a = 1; *b = 2; *c = 3;
+
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_insert(g, c);
+
+    graph_connect(g, a, b);
+    graph_connect(g, b, c);
+    graph_connect(g, c, b);
+
+    ck_assert(graph_has_cycle(g));
+}
+END_TEST
+
 //TEST 20
 //check if graph_is_connected returns correctly
 START_TEST(test_graph_is_connected_true){
@@ -600,7 +618,23 @@ START_TEST(test_graph_disconnect){
     ck_assert_int_eq(graph_disconnect(g, NULL, b), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_disconnect(g, c, NULL), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_disconnect(NULL, c, b), GRAPH_STATUS_NULL_ARGUMENT);
+    ck_assert_int_eq(graph_edge_count(g), 1);
+    
    
+}
+END_TEST
+
+START_TEST(test_graph_disconnect_twice) {
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    *a = 1; *b = 2;
+
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_connect(g, a, b);
+
+    ck_assert_int_eq(graph_disconnect(g, a, b), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_disconnect(g, a, b), GRAPH_STATUS_NOT_FOUND);
 }
 END_TEST
 
@@ -670,10 +704,12 @@ Suite *myTests_suite(void)
     tcase_add_test(tc,test_graph_has_cycle_true);
     tcase_add_test(tc,test_graph_has_cycle_false);
     tcase_add_test(tc,test_graph_has_cycle_single);
+    tcase_add_test(tc,test_graph_has_cycle_indirect);
     tcase_add_test(tc,test_graph_is_connected_true);
     tcase_add_test(tc,test_graph_is_connected_false);
     tcase_add_test(tc,test_graph_is_connected_false_single);
     tcase_add_test(tc,test_graph_disconnect);
+    tcase_add_test(tc,test_graph_disconnect_twice);
     tcase_add_test(tc,test_graph_remove);
 
     // Add the test case to the suite
