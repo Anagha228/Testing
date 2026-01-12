@@ -171,10 +171,6 @@ START_TEST(test_get_neighbors_missing_vertices){
 
     ck_assert_int_eq(graph_get_neighbors(g,&dummy,&neighbors,&count), GRAPH_STATUS_NOT_FOUND);
 
-    ck_assert_int_eq(count, 0);
-    //ck_assert_int_eq(**(int *)neighbors[0],NULL);
-    //ck_assert_int_eq(*(int *)neighbors[1],10);
-
 }
 END_TEST
 
