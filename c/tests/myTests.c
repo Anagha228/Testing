@@ -199,7 +199,7 @@ START_TEST(test_graph_size){
     graph_insert(g, b);
 
     ck_assert_int_eq(graph_size(g), 2);
-    ck_assert_int_eq(graph_size(NULL), GRAPH_STATUS_OK );
+    ck_assert_int_eq(graph_size(NULL), 0);
    
 }
 END_TEST
@@ -241,9 +241,9 @@ START_TEST(test_graph_outdegree){
     graph_connect(g, a, c);
 
     ck_assert_int_eq(graph_outdegree(g, a), 2);
-    ck_assert_int_eq(graph_outdegree(g, b), GRAPH_STATUS_OK);
-    ck_assert_int_eq(graph_outdegree(g, NULL), GRAPH_STATUS_OK);
-    ck_assert_int_eq(graph_outdegree(NULL, c), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_outdegree(g, b), 0);
+    ck_assert_int_eq(graph_outdegree(g, NULL), 0);
+    ck_assert_int_eq(graph_outdegree(NULL, c), 0);
    
 }
 END_TEST
@@ -294,9 +294,9 @@ START_TEST(test_graph_indegree){
     graph_connect(g, c, a);
 
     ck_assert_int_eq(graph_indegree(g, a), 2);
-    ck_assert_int_eq(graph_indegree(g, b), GRAPH_STATUS_OK);
-    ck_assert_int_eq(graph_indegree(g, NULL), GRAPH_STATUS_OK);
-    ck_assert_int_eq(graph_indegree(NULL, c), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_indegree(g, b), 0);
+    ck_assert_int_eq(graph_indegree(g, NULL), 0);
+    ck_assert_int_eq(graph_indegree(NULL, c), 0);
    
 }
 END_TEST
@@ -316,14 +316,14 @@ START_TEST(test_graph_edge_count){
     graph_insert(g, b);
     graph_insert(g, c);
 
-    ck_assert_int_eq(graph_edge_count(g),  GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_edge_count(g),  0);
 
     graph_connect(g, b, a);
     graph_connect(g, c, a);
     graph_connect(g, c, b);
 
     ck_assert_int_eq(graph_edge_count(g), 3);
-    ck_assert_int_eq(graph_edge_count(NULL), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_edge_count(NULL), 0);
    
 }
 END_TEST
