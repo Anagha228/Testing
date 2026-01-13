@@ -42,6 +42,21 @@ static void teardown_graph(void)
  * Tests that graph_insert successfully gives null status 
  * ============================================================ */
 
+START_TEST(test_insert_nonnull)
+{
+    // Allocate and initialize a single integer
+    int *value = malloc(sizeof(int));
+    ck_assert_ptr_nonnull(value);
+
+
+}
+END_TEST
+
+/* ============================================================
+ * Test 3: Inserting a null stuff
+ * Tests that graph_insert successfully gives null status 
+ * ============================================================ */
+
 START_TEST(test_insert_null_vertices)
 {
     // Allocate and initialize a single integer
@@ -703,6 +718,7 @@ Suite *myTests_suite(void)
     tcase_add_checked_fixture(tc, setup_graph, teardown_graph);
 
     // Add individual test functions to the test case
+    tcase_add_test(tc,test_insert_nonnull); 
     tcase_add_test(tc,test_insert_null_vertices); 
     tcase_add_test(tc,test_insert_duplicate_vertices);
     tcase_add_test(tc,test_duplicate_edges);
