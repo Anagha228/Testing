@@ -500,6 +500,24 @@ START_TEST(test_graph_reachable_missing_vertex)
 }
 END_TEST
 
+START_TEST(test_graph_reachable_cycle_not_target)
+{
+    int *a=malloc(sizeof(int));
+    int *b=malloc(sizeof(int));
+    int *c=malloc(sizeof(int));
+    *a=1; *b=2; *c=3;
+
+    graph_insert(g,a);
+    graph_insert(g,b);
+    graph_insert(g,c);
+
+    graph_connect(g,a,b);
+    graph_connect(g,b,a);
+
+    ck_assert(!graph_reachable(g,a,c));
+}
+END_TEST
+
 //TEST 18
 //check if graph_has_cycle returns correctly
 START_TEST(test_graph_has_cycle_true){
@@ -579,6 +597,27 @@ START_TEST(test_graph_has_cycle_indirect) {
     graph_connect(g, a, b);
     graph_connect(g, b, c);
     graph_connect(g, c, b);
+
+    ck_assert(graph_has_cycle(g));
+}
+END_TEST
+
+START_TEST(test_graph_has_cycle_partial){
+
+    int *a=malloc(sizeof(int));
+    int *b=malloc(sizeof(int));
+    int *c=malloc(sizeof(int));
+    int *d=malloc(sizeof(int));
+    *a=1; *b=2; *c=3; *d=4;
+
+    graph_insert(g,a);
+    graph_insert(g,b);
+    graph_insert(g,c);
+    graph_insert(g,d);
+
+    graph_connect(g,a,b);
+    graph_connect(g,b,a);
+    graph_connect(g,c,d);
 
     ck_assert(graph_has_cycle(g));
 }
@@ -848,11 +887,13 @@ Suite *myTests_suite(void)
     tcase_add_test(tc,test_graph_reachable);
     tcase_add_test(tc,test_graph_reachable_itself);
     tcase_add_test(tc,test_graph_reachable_missing_vertex);
+    tcase_add_test(tc,test_graph_reachable_cycle_not_target);
 
     tcase_add_test(tc,test_graph_has_cycle_true);
     tcase_add_test(tc,test_graph_has_cycle_false);
     tcase_add_test(tc,test_graph_has_cycle_single);
     tcase_add_test(tc,test_graph_has_cycle_indirect);
+    tcase_add_test(tc,test_graph_has_cycle_partial);
 
     tcase_add_test(tc,test_graph_is_connected_true);
     tcase_add_test(tc,test_graph_is_connected_false);
