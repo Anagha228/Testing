@@ -211,6 +211,35 @@ START_TEST(test_get_neighbors_missing_arg){
 }
 END_TEST
 
+//TEST 8
+//check if graph_get_neighbors returns graph status not found if payload is missing
+START_TEST(test_get_neighbors_0or1_edges){
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    *a = 20;
+    *b = 50;
+    //insert vertices in the graph g
+    graph_insert(g, a);
+    graph_insert(g, b);
+
+    graph_connect(g, a, b);
+
+    //now lets check neibours with the graph_get_neighbors func
+    const void * const *neighbors1;
+    const void * const *neighbors2;
+    int count; 
+    int count1; 
+    
+
+    ck_assert_int_eq(graph_get_neighbors(g,a,&neighbors1,&count), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_get_neighbors(g,b,&neighbors2,&count1), GRAPH_STATUS_OK);
+    ck_assert_int_eq(*(int *)neighbors1[0],50);
+    ck_assert_int_eq(count, 1);
+    ck_assert_int_eq(count1, 0);
+
+}
+END_TEST
+
 //TEST 10
 //check if graph size returns right things
 START_TEST(test_graph_size){
@@ -717,6 +746,7 @@ Suite *myTests_suite(void)
     tcase_add_test(tc,test_get_neighbors);
     tcase_add_test(tc,test_get_neighbors_missing_vertices);
     tcase_add_test(tc,test_get_neighbors_missing_arg);
+    tcase_add_test(tc,test_get_neighbors_0or1_edges);
     tcase_add_test(tc,test_graph_size);
     tcase_add_test(tc,test_graph_contains);
     tcase_add_test(tc,test_graph_outdegree);
