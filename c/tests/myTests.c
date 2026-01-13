@@ -694,6 +694,19 @@ START_TEST(test_graph_disconnect_twice) {
 }
 END_TEST
 
+START_TEST(test_graph_disconnect_self_loop)
+{
+    int *a = malloc(sizeof(int));
+    *a = 1;
+
+    graph_insert(g,a);
+    graph_connect(g,a,a);
+
+    ck_assert_int_eq(graph_disconnect(g,a,a), GRAPH_STATUS_OK);
+    ck_assert(!graph_has_edge(g,a,a));
+}
+END_TEST
+
 //TEST 24
 //check if graph_has_edge returns correctly
 START_TEST(test_graph_remove){
@@ -768,6 +781,7 @@ Suite *myTests_suite(void)
     tcase_add_test(tc,test_graph_disconnect);
     tcase_add_test(tc,test_graph_disconnect_directed_only);
     tcase_add_test(tc,test_graph_disconnect_twice);
+    tcase_add_test(tc,test_graph_disconnect_self_loop);
     tcase_add_test(tc,test_graph_remove);
 
     // Add the test case to the suite
