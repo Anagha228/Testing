@@ -488,6 +488,18 @@ START_TEST(test_graph_reachable_itself){
 }
 END_TEST
 
+START_TEST(test_graph_reachable_missing_vertex)
+{
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    *a=1; *b=2;
+
+    graph_insert(g,a);
+
+    ck_assert(!graph_reachable(g, a, b));
+}
+END_TEST
+
 //TEST 18
 //check if graph_has_cycle returns correctly
 START_TEST(test_graph_has_cycle_true){
@@ -627,6 +639,48 @@ START_TEST(test_graph_is_connected_false_single){
 }
 END_TEST
 
+START_TEST(test_graph_is_connected_multiple_components)
+{
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    int *d = malloc(sizeof(int));
+    *a=1; *b=2; *c=3; *d=4;
+
+    graph_insert(g,a);
+    graph_insert(g,b);
+    graph_insert(g,c);
+    graph_insert(g,d);
+
+    graph_connect(g,a,b);
+    graph_connect(g,c,d);
+
+    ck_assert(!graph_is_connected(g));
+}
+END_TEST
+
+
+START_TEST(test_graph_is_connected_respects_first_inserted)
+{
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    *a = 1; *b = 2; *c = 3;
+
+    // a is root
+    graph_insert(g, a);
+    graph_insert(g, b);
+    graph_insert(g, c);
+
+    // b reaches everyone, a reaches no one
+    graph_connect(g, b, a);
+    graph_connect(g, b, c);
+
+    ck_assert(!graph_is_connected(g));
+}
+END_TEST
+
+
 //TEST 23
 //check if graph_has_edge returns correctly
 START_TEST(test_graph_disconnect){
@@ -715,10 +769,7 @@ START_TEST(test_graph_disconnect_missing_vertex)
 
     graph_insert(g,a);
 
-    ck_assert_int_eq(
-        graph_disconnect(g, a, b),
-        GRAPH_STATUS_NOT_FOUND
-    );
+    ck_assert_int_eq(graph_disconnect(g, a, b), GRAPH_STATUS_NOT_FOUND);
 }
 END_TEST
 
@@ -768,36 +819,53 @@ Suite *myTests_suite(void)
     // Add individual test functions to the test case    
     tcase_add_test(tc,test_insert_null_vertices); 
     tcase_add_test(tc,test_insert_duplicate_vertices);
+
     tcase_add_test(tc,test_duplicate_edges);
     tcase_add_test(tc,test_connect_missing_argument);
     tcase_add_test(tc,test_Empty_edges);
+
     tcase_add_test(tc,test_get_neighbors);
     tcase_add_test(tc,test_get_neighbors_missing_vertices);
     tcase_add_test(tc,test_get_neighbors_missing_arg);
     tcase_add_test(tc,test_get_neighbors_0or1_edges);
+
     tcase_add_test(tc,test_graph_size);
+
     tcase_add_test(tc,test_graph_contains);
+
     tcase_add_test(tc,test_graph_outdegree);
+
     tcase_add_test(tc,test_graph_has_edge);
     tcase_add_test(tc,test_graph_has_edge_missing);
+
     tcase_add_test(tc,test_graph_indegree);
+
     tcase_add_test(tc,test_graph_edge_count);
+
     tcase_add_test(tc,test_graph_get_all_payloads);
     tcase_add_test(tc,test_graph_get_all_payloads_empty);
+
     tcase_add_test(tc,test_graph_reachable);
     tcase_add_test(tc,test_graph_reachable_itself);
+    tcase_add_test(tc,test_graph_reachable_missing_vertex);
+
     tcase_add_test(tc,test_graph_has_cycle_true);
     tcase_add_test(tc,test_graph_has_cycle_false);
     tcase_add_test(tc,test_graph_has_cycle_single);
     tcase_add_test(tc,test_graph_has_cycle_indirect);
+
     tcase_add_test(tc,test_graph_is_connected_true);
     tcase_add_test(tc,test_graph_is_connected_false);
     tcase_add_test(tc,test_graph_is_connected_false_single);
+    tcase_add_test(tc,test_graph_is_connected_respects_first_inserted);
+    tcase_add_test(tc,test_graph_is_connected_multiple_components);
+
     tcase_add_test(tc,test_graph_disconnect);
     tcase_add_test(tc,test_graph_disconnect_directed_only);
     tcase_add_test(tc,test_graph_disconnect_twice);
     tcase_add_test(tc,test_graph_disconnect_self_loop);
     tcase_add_test(tc,test_graph_disconnect_missing_vertex);
+
     tcase_add_test(tc,test_graph_remove);
 
     // Add the test case to the suite
