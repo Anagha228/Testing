@@ -37,20 +37,7 @@ static void teardown_graph(void)
     g = NULL;
 }
 
-/* ============================================================
- * Test 3: Inserting a null stuff
- * Tests that graph_insert successfully gives null status 
- * ============================================================ */
 
-START_TEST(test_insert_nonnull)
-{
-    // Allocate and initialize a single integer
-    int *value = malloc(sizeof(int));
-    ck_assert_ptr_nonnull(value);
-
-
-}
-END_TEST
 
 /* ============================================================
  * Test 3: Inserting a null stuff
@@ -66,7 +53,7 @@ START_TEST(test_insert_null_vertices)
     // Insert the vertex and verify null
     ck_assert_int_eq(graph_insert(NULL, value), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_insert(g, NULL), GRAPH_STATUS_NULL_ARGUMENT);
-
+    ck_assert_int_eq(graph_insert(NULL, NULL), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_size(g), 0);
 
 
@@ -89,8 +76,7 @@ START_TEST(test_insert_duplicate_vertices){
     ck_assert_int_eq(graph_insert(g, a),GRAPH_STATUS_OK);
     ck_assert_int_eq(graph_insert(g, b),GRAPH_STATUS_DUPLICATE_PAYLOAD);
     ck_assert_int_eq(graph_size(g),1);
-
-
+    ck_assert(graph_contains(g,a));
 }
 END_TEST
 
@@ -139,16 +125,21 @@ START_TEST(test_Empty_edges){
 }
 END_TEST
 
-START_TEST(test_connect_missing_first_argument){
+START_TEST(test_connect_missing_argument){
     // Create two vertices
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
     *a = 20;
     *b = 30;
+    *c = 10;
     
     graph_insert(g, b);
 
     ck_assert_int_eq(graph_connect(g, a, b), GRAPH_STATUS_NOT_FOUND);
+    ck_assert_int_eq(graph_connect(g, b, a), GRAPH_STATUS_NOT_FOUND);
+    ck_assert_int_eq(graph_connect(g, c, a), GRAPH_STATUS_NOT_FOUND);
+    ck_assert_int_eq(graph_connect(g, b, b), GRAPH_STATUS_OK);
 }
 END_TEST
 
@@ -717,12 +708,11 @@ Suite *myTests_suite(void)
     // teardown_graph() runs after each test to clean up the graph
     tcase_add_checked_fixture(tc, setup_graph, teardown_graph);
 
-    // Add individual test functions to the test case
-    tcase_add_test(tc,test_insert_nonnull); 
+    // Add individual test functions to the test case    
     tcase_add_test(tc,test_insert_null_vertices); 
     tcase_add_test(tc,test_insert_duplicate_vertices);
     tcase_add_test(tc,test_duplicate_edges);
-    tcase_add_test(tc,test_connect_missing_first_argument);
+    tcase_add_test(tc,test_connect_missing_argument);
     tcase_add_test(tc,test_Empty_edges);
     tcase_add_test(tc,test_get_neighbors);
     tcase_add_test(tc,test_get_neighbors_missing_vertices);
