@@ -37,7 +37,19 @@ static void teardown_graph(void)
     g = NULL;
 }
 
-
+START_TEST(test_insert_char_vertex)
+{
+    // Allocate and initialize a single integer
+    char *letter = malloc(sizeof(char));
+    *letter = 42;
+ 
+    // Insert the vertex and verify success
+    ck_assert_int_eq(graph_insert(g, letter), GRAPH_STATUS_OK);
+    
+    // Verify the graph now has size 1
+    ck_assert_int_eq(graph_size(g), 1);
+}
+END_TEST
 
 /* ============================================================
  * Test 3: Inserting a null stuff
@@ -158,6 +170,7 @@ Suite *VerticesEdges_suite(void)
     tcase_add_checked_fixture(tc, setup_graph, teardown_graph);
 
     // Add individual test functions to the test case    
+    tcase_add_test(tc,test_insert_char_vertex); 
     tcase_add_test(tc,test_insert_null_vertices); 
     tcase_add_test(tc,test_insert_duplicate_vertices);
 
