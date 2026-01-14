@@ -170,6 +170,93 @@ START_TEST(test_reverse_edge_not_duplicate)
     ck_assert_int_eq(graph_edge_count(g), 2);
 }
 
+START_TEST(test_self_loop_edge_count)
+{
+    int *a = malloc(sizeof(int));
+    *a = 10;
+
+    graph_insert(g, a);
+
+    ck_assert_int_eq(graph_connect(g, a, a), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_edge_count(g), 1);
+}
+END_TEST
+
+START_TEST(test_insert_same_pointer_twice)
+{
+    int *a = malloc(sizeof(int));
+    *a = 99;
+
+    ck_assert_int_eq(graph_insert(g, a), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_insert(g, a), GRAPH_STATUS_DUPLICATE_PAYLOAD);
+
+    ck_assert_int_eq(graph_size(g), 1);
+}
+END_TEST
+
+START_TEST(test_get_all_payloads_is_safe)
+{
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    *a = 1; *b = 2;
+
+    graph_insert(g, a);
+    graph_insert(g, b);
+
+    const void * const *payloads;
+    int count;
+
+    graph_get_all_payloads(g, &payloads, &count);
+
+    // Mutate returned data (should NOT affect graph)
+    *(int *)payloads[0] = 999;
+
+    ck_assert(graph_contains(g, a));   // should still exist
+    ck_assert_int_eq(graph_size(g), 2);
+}
+END_TEST
+
+START_TEST(test_reachable_multi_hop)
+{
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    int *c = malloc(sizeof(int));
+    int *d = malloc(sizeof(int));
+    *a=1; *b=2; *c=3; *d=4;
+
+    graph_insert(g,a);
+    graph_insert(g,b);
+    graph_insert(g,c);
+    graph_insert(g,d);
+
+    graph_connect(g,a,b);
+    graph_connect(g,b,c);
+    graph_connect(g,c,d);
+
+    ck_assert(graph_reachable(g, a, d));
+}
+END_TEST
+
+START_TEST(test_reachable_cycle_with_exit)
+{
+    int *a=malloc(sizeof(int));
+    int *b=malloc(sizeof(int));
+    int *c=malloc(sizeof(int));
+    *a=1; *b=2; *c=3;
+
+    graph_insert(g,a);
+    graph_insert(g,b);
+    graph_insert(g,c);
+
+    graph_connect(g,a,b);
+    graph_connect(g,b,a); // cycle
+    graph_connect(g,b,c); // exit from cycle
+
+    ck_assert(graph_reachable(g, a, c));
+}
+END_TEST
+
+
 Suite *VerticesEdges_suite(void)
 {
     // Create a new test suite with a descriptive name
@@ -184,7 +271,13 @@ Suite *VerticesEdges_suite(void)
     tcase_add_checked_fixture(tc, setup_graph, teardown_graph);
 
     // Add individual test functions to the test case 
-    tcase_add_test(tc,test_reverse_edge_not_duplicate);    
+    tcase_add_test(tc,test_reverse_edge_not_duplicate); 
+    tcase_add_test(tc,test_self_loop_edge_count); 
+    tcase_add_test(tc,test_insert_same_pointer_twice); 
+    tcase_add_test(tc,test_get_all_payloads_is_safe); 
+    tcase_add_test(tc,test_reachable_multi_hop); 
+    tcase_add_test(tc,test_reachable_cycle_with_exit); 
+
     tcase_add_test(tc,test_insert_char_vertex); 
     tcase_add_test(tc,test_insert_null_vertices); 
     tcase_add_test(tc,test_insert_duplicate_vertices);
