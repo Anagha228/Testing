@@ -4,13 +4,28 @@
 // Forward declaration of the function that creates the test suite
 // This function must be defined in the respective test suite file
 Suite *starter_suite(void);
-Suite *myTests_suite(void);
+Suite *VerticesEdges_suite(void);
+Suite *getNeighbors_suite(void);
+Suite *smallMiscellaneous_suite(void);
+Suite *payloadReachable_suite(void);
+Suite *cycleRemove_suite(void);
+Suite *connectDisconnect_suite(void);
+Suite *buggy69_suite(void);
+
 // Entry point for running all test suites
 int main(void) {
     // Array of test suites to run. Add more suites to the array as you write them.
-    Suite *suites[] = { starter_suite(),myTests_suite(), NULL };
+    Suite *suites[] = { starter_suite(), 
+                        VerticesEdges_suite(), 
+                        getNeighbors_suite(), 
+                        smallMiscellaneous_suite(),
+                        payloadReachable_suite(), 
+                        cycleRemove_suite(),
+                        connectDisconnect_suite(),
+                        buggy69_suite(),
+                        NULL };
     //Suite *suites[] = { myTests_suite(), NULL };
-    //hello
+
     // The test runner must be created with an initial suite (cannot start empty),
     // so we use the first suite in the array to initialize it.
     SRunner *runner = srunner_create(suites[0]);
