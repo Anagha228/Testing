@@ -1,0 +1,122 @@
+Evaluation of akulka01 for A0
+
+
+********************
+ *Grading Summary*
+ ********************
+
+Correct: 20/21.0
+Buggy_1: 10.0/10.0
+Buggy_2: 10.0/10.0
+Buggy_3: 10.0/10.0
+Buggy_4: 10.0/10.0
+Buggy_5: 10.0/10.0
+Buggy_6: 0/10.0
+Buggy_7: 10.0/10.0
+Buggy_8: 10.0/10.0
+Buggy_9: 0/10.0
+Total Score (before penalty): 88.25/100
+Late penalty: -0 mark(s). Adjusted grade: 88.25/100
+
+********************
+ *Grading Details*
+ ********************
+
+**************************************
+**Variant**: Correct Library
+Activated 20 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+100%: Checks: 52, Failures: 0, Errors: 0
+
+**************************************
+**Variant**: Buggy Library 1
+Activated 19 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+96%: Checks: 52, Failures: 2, Errors: 0
+tests/VerticesEgdes.c:89:F:Basics:test_insert_duplicate_vertices:0: Assertion 'graph_insert(g, b) == GRAPH_STATUS_DUPLICATE_PAYLOAD' failed: graph_insert(g, b) == 0, GRAPH_STATUS_DUPLICATE_PAYLOAD == 2
+tests/buggy69.c:342:F:Basics:test_payload_negative_values:0: Assertion 'graph_insert(g, neg2) == GRAPH_STATUS_DUPLICATE_PAYLOAD' failed: graph_insert(g, neg2) == 0, GRAPH_STATUS_DUPLICATE_PAYLOAD == 2
+
+**************************************
+**Variant**: Buggy Library 2
+Activated 19 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+98%: Checks: 52, Failures: 1, Errors: 0
+tests/VerticesEgdes.c:112:F:Basics:test_duplicate_edges:0: Assertion 'graph_connect(g, a, b) == GRAPH_STATUS_DUPLICATE_EDGE' failed: graph_connect(g, a, b) == 0, GRAPH_STATUS_DUPLICATE_EDGE == 3
+
+**************************************
+**Variant**: Buggy Library 3
+Activated 20 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+92%: Checks: 52, Failures: 4, Errors: 0
+tests/getNeighbors.c:68:F:Basics:test_get_neighbors:0: Assertion 'count == 2' failed: count == 3, 2 == 2
+tests/getNeighbors.c:131:F:Basics:test_get_neighbors_0or1_edges:0: Assertion 'count == 1' failed: count == 2, 1 == 1
+tests/smallMiscellaneous.c:95:F:Basics:test_graph_outdegree:0: Assertion 'graph_outdegree(g, a) == 2' failed: graph_outdegree(g, a) == 3, 2 == 2
+tests/buggy69.c:226:F:Basics:test_remove_node_with_high_indegree:0: Assertion 'graph_outdegree(g, center) == 2' failed: graph_outdegree(g, center) == 3, 2 == 2
+
+**************************************
+**Variant**: Buggy Library 4
+Activated 20 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+94%: Checks: 52, Failures: 3, Errors: 0
+tests/getNeighbors.c:66:F:Basics:test_get_neighbors:0: Assertion '*(int *)neighbors[0] == 30' failed: *(int *)neighbors[0] == 10, 30 == 30
+tests/smallMiscellaneous.c:104:F:Basics:test_graph_outdegree:0: Assertion '*(int *)neighbors1[0] == 10' failed: *(int *)neighbors1[0] == 5, 10 == 10
+tests/buggy69.c:225:F:Basics:test_remove_node_with_high_indegree:0: Assertion 'graph_indegree(g, center) == 5' failed: graph_indegree(g, center) == 3, 5 == 5
+
+**************************************
+**Variant**: Buggy Library 5
+Activated 20 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+94%: Checks: 52, Failures: 3, Errors: 0
+tests/getNeighbors.c:66:F:Basics:test_get_neighbors:0: Assertion '*(int *)neighbors[0] == 30' failed: *(int *)neighbors[0] == 20, 30 == 30
+tests/getNeighbors.c:130:F:Basics:test_get_neighbors_0or1_edges:0: Assertion '*(int *)neighbors1[0] == 50' failed: *(int *)neighbors1[0] == 20, 50 == 50
+tests/smallMiscellaneous.c:104:F:Basics:test_graph_outdegree:0: Assertion '*(int *)neighbors1[0] == 10' failed: *(int *)neighbors1[0] == 20, 10 == 10
+
+**************************************
+**Variant**: Buggy Library 6
+Activated 20 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+100%: Checks: 52, Failures: 0, Errors: 0
+
+**************************************
+**Variant**: Buggy Library 7
+Activated 20 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+96%: Checks: 52, Failures: 2, Errors: 0
+tests/cycleRemove.c:172:F:Basics:test_graph_remove:0: Assertion 'graph_edge_count(g) == 0' failed: graph_edge_count(g) == 1, 0 == 0
+tests/buggy69.c:243:F:Basics:test_remove_node_with_high_indegree:0: Assertion 'total_edges_after == total_edges_before - 7' failed: total_edges_after == 3, total_edges_before - 7 == 2
+
+**************************************
+**Variant**: Buggy Library 8
+Activated 20 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+94%: Checks: 52, Failures: 3, Errors: 0
+tests/smallMiscellaneous.c:71:F:Basics:test_graph_contains:0: Assertion '!graph_contains(g,b)' failed
+tests/buggy69.c:232:F:Basics:test_remove_node_with_high_indegree:0: Assertion '!graph_contains(g, center)' failed
+tests/buggy69.c:272:F:Basics:test_remove_and_reinsert_same_payload:0: Assertion '!graph_contains(g, a)' failed
+
+**************************************
+**Variant**: Buggy Library 9
+Activated 20 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+100%: Checks: 52, Failures: 0, Errors: 0
+
