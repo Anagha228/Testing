@@ -101,8 +101,8 @@ START_TEST(test_graph_outdegree){
     int count;
 
     ck_assert_int_eq(graph_get_neighbors(g,a,&neighbors1,&count), GRAPH_STATUS_OK);
-    ck_assert_int_eq(*(int *)neighbors[0],10);
-    ck_assert_int_eq(*(int *)neighbors[1],5);
+    ck_assert_int_eq(*(int *)neighbors1[0],10);
+    ck_assert_int_eq(*(int *)neighbors1[1],5);
     ck_assert_int_eq(count, 2);
    
 }
