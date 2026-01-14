@@ -155,6 +155,20 @@ START_TEST(test_connect_missing_argument){
 }
 END_TEST
 
+START_TEST(test_reverse_edge_not_duplicate)
+{
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+    *a = 1; *b = 2;
+
+    graph_insert(g, a);
+    graph_insert(g, b);
+
+    ck_assert_int_eq(graph_connect(g, a, b), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_connect(g, b, a), GRAPH_STATUS_OK);
+
+    ck_assert_int_eq(graph_edge_count(g), 2);
+}
 
 Suite *VerticesEdges_suite(void)
 {
@@ -169,7 +183,8 @@ Suite *VerticesEdges_suite(void)
     // teardown_graph() runs after each test to clean up the graph
     tcase_add_checked_fixture(tc, setup_graph, teardown_graph);
 
-    // Add individual test functions to the test case    
+    // Add individual test functions to the test case 
+    tcase_add_test(tc,test_reverse_edge_not_duplicate);    
     tcase_add_test(tc,test_insert_char_vertex); 
     tcase_add_test(tc,test_insert_null_vertices); 
     tcase_add_test(tc,test_insert_duplicate_vertices);
