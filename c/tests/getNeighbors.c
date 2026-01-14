@@ -124,7 +124,6 @@ START_TEST(test_get_neighbors_0or1_edges){
     const void * const *neighbors2;
     int count; 
     int count1; 
-    
 
     ck_assert_int_eq(graph_get_neighbors(g,a,&neighbors1,&count), GRAPH_STATUS_OK);
     ck_assert_int_eq(graph_get_neighbors(g,b,&neighbors2,&count1), GRAPH_STATUS_OK);

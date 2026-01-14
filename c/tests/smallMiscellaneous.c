@@ -96,6 +96,14 @@ START_TEST(test_graph_outdegree){
     ck_assert_int_eq(graph_outdegree(g, b), 0);
     ck_assert_int_eq(graph_outdegree(g, NULL), 0);
     ck_assert_int_eq(graph_outdegree(NULL, c), 0);
+
+    const void * const *neighbors1;
+    int count;
+
+    ck_assert_int_eq(graph_get_neighbors(g,a,&neighbors1,&count), GRAPH_STATUS_OK);
+    ck_assert_int_eq(*(int *)neighbors[0],10);
+    ck_assert_int_eq(*(int *)neighbors[1],5);
+    ck_assert_int_eq(count, 2);
    
 }
 END_TEST
@@ -165,6 +173,12 @@ START_TEST(test_graph_indegree){
     ck_assert_int_eq(graph_indegree(g, b), 0);
     ck_assert_int_eq(graph_indegree(g, NULL), 0);
     ck_assert_int_eq(graph_indegree(NULL, c), 0);
+
+    const void * const *neighbors1;
+    int count;
+
+    ck_assert_int_eq(graph_get_neighbors(g,a,&neighbors1,&count), GRAPH_STATUS_OK);
+    ck_assert_int_eq(count, 0);
    
 }
 END_TEST
