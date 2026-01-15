@@ -37,6 +37,12 @@ static void teardown_graph(void)
     g = NULL;
 }
 
+START_TEST(test_create_null)
+{
+    ck_assert_ptr_null(graph_create(NULL,NULL));
+}
+END_TEST
+
 START_TEST(test_insert_char_vertex)
 {
     // Allocate and initialize a single integer
@@ -271,6 +277,7 @@ Suite *VerticesEdges_suite(void)
     tcase_add_checked_fixture(tc, setup_graph, teardown_graph);
 
     // Add individual test functions to the test case 
+    tcase_add_test(tc,test_create_null);
     tcase_add_test(tc,test_reverse_edge_not_duplicate); 
     tcase_add_test(tc,test_self_loop_edge_count); 
     tcase_add_test(tc,test_insert_same_pointer_twice); 
