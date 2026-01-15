@@ -43,6 +43,19 @@ START_TEST(test_create_null)
 }
 END_TEST
 
+START_TEST(test_insert_negative)
+{
+    int *a = malloc(sizeof(int));
+    int *b = malloc(sizeof(int));
+
+    *a = -10;
+    *b = -5;
+
+    ck_assert_int_eq(graph_insert(g, a), GRAPH_STATUS_OK);
+    ck_assert_int_eq(graph_insert(g, b), GRAPH_STATUS_OK);
+}
+END_TEST
+
 START_TEST(test_insert_char_vertex)
 {
     // Allocate and initialize a single integer
@@ -278,6 +291,7 @@ Suite *VerticesEdges_suite(void)
 
     // Add individual test functions to the test case 
     tcase_add_test(tc,test_create_null);
+    tcase_add_test(tc,test_insert_negative);
     tcase_add_test(tc,test_reverse_edge_not_duplicate); 
     tcase_add_test(tc,test_self_loop_edge_count); 
     tcase_add_test(tc,test_insert_same_pointer_twice); 
