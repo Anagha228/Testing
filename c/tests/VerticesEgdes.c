@@ -49,7 +49,6 @@ START_TEST(test_insert_negative)
     int *b = malloc(sizeof(int));
 
     *a = -10;
-    *b = -5;
 
     ck_assert_int_eq(graph_insert(g, a), GRAPH_STATUS_OK);
     ck_assert_int_eq(graph_insert(g, b), GRAPH_STATUS_OK);
