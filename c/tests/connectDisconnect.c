@@ -70,6 +70,7 @@ START_TEST(test_graph_is_connected_false){
     graph_insert(g, c);
 
     ck_assert(!graph_is_connected(g));
+    ck_assert(!graph_is_connected(NULL));
 }END_TEST
 
 // TEST 39: graph_is_connected should treat single vertex as connected
@@ -134,8 +135,19 @@ START_TEST(test_graph_disconnect){
     graph_insert(g, c);
 
     graph_connect(g, a, b);
+    ck_assert_int_eq(graph_edge_count(g), 1);
 
     ck_assert_int_eq(graph_disconnect(g, a, b), GRAPH_STATUS_OK);
+
+    ck_assert_int_eq(graph_edge_count(g), 0);
+    ck_assert_int_eq(graph_disconnect(g, a, b), GRAPH_STATUS_NOT_FOUND);
+
+    ck_assert_int_eq(graph_disconnect(g, c, b), GRAPH_STATUS_NOT_FOUND);
+    ck_assert_int_eq(graph_disconnect(g, d, b), GRAPH_STATUS_NOT_FOUND);
+    ck_assert_int_eq(graph_disconnect(g, NULL, b), GRAPH_STATUS_NULL_ARGUMENT);
+    ck_assert_int_eq(graph_disconnect(g, c, NULL), GRAPH_STATUS_NULL_ARGUMENT);
+    ck_assert_int_eq(graph_disconnect(NULL, c, b), GRAPH_STATUS_NULL_ARGUMENT);
+
 }END_TEST
 
 // TEST 43: graph_disconnect should only remove directed edge
@@ -151,6 +163,7 @@ START_TEST(test_graph_disconnect_directed_only){
     graph_connect(g, b, a);
 
     ck_assert_int_eq(graph_disconnect(g, a, b), GRAPH_STATUS_OK);
+    ck_assert(!graph_has_edge(g, a, b));
     ck_assert(graph_has_edge(g, b, a));
 }END_TEST
 
@@ -177,6 +190,7 @@ START_TEST(test_graph_disconnect_self_loop){
     graph_connect(g,a,a);
 
     ck_assert_int_eq(graph_disconnect(g,a,a), GRAPH_STATUS_OK);
+    ck_assert(!graph_has_edge(g,a,a));
 }END_TEST
 
 // TEST 46: graph_disconnect should fail if vertex is missing

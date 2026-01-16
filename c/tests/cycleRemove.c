@@ -58,6 +58,7 @@ START_TEST(test_graph_has_cycle_true){
     graph_connect(g, c, a);
 
     ck_assert(graph_has_cycle(g));
+    ck_assert(!graph_has_cycle(NULL));
 }END_TEST
 
 // TEST 32: graph_has_cycle should return false for acyclic graphs
@@ -77,6 +78,7 @@ START_TEST(test_graph_has_cycle_false){
     graph_connect(g, c, a);
 
     ck_assert(!graph_has_cycle(g));
+    ck_assert(!graph_has_cycle(NULL));
 }END_TEST
 
 // TEST 33: graph_has_cycle should detect self-loop cycles
@@ -88,6 +90,7 @@ START_TEST(test_graph_has_cycle_single){
     graph_connect(g, a, a);
 
     ck_assert(graph_has_cycle(g));
+    ck_assert(!graph_has_cycle(NULL));
 }END_TEST
 
 // TEST 34: graph_has_cycle should detect indirect cycles
