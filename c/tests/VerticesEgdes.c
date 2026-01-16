@@ -178,7 +178,6 @@ START_TEST(test_insert_same_pointer_twice){
 // TEST 12: graph_insert should handle large numbers of vertices
 START_TEST(test_insert_100){
     int n = 100;
-
     for (int i = 0; i < n; i++) {
         int *value = malloc(sizeof(int));
         *value = i;
@@ -188,6 +187,24 @@ START_TEST(test_insert_100){
     ck_assert_int_eq(graph_size(g), n);
 }END_TEST
 
+START_TEST(test_reachable_cycle_with_exit)
+{
+    int *a=malloc(sizeof(int));
+    int *b=malloc(sizeof(int));
+    int *c=malloc(sizeof(int));
+    *a=1; *b=2; *c=3;
+
+    graph_insert(g,a);
+    graph_insert(g,b);
+    graph_insert(g,c);
+
+    graph_connect(g,a,b);
+    graph_connect(g,b,a); // cycle
+    graph_connect(g,b,c); // exit from cycle
+
+    ck_assert(graph_reachable(g, a, c));
+}
+END_TEST
 
 Suite *verticesEdges_suite(void)
 {
@@ -212,6 +229,11 @@ Suite *verticesEdges_suite(void)
     tcase_add_test(tc,test_reverse_edge_not_duplicate); 
     tcase_add_test(tc,test_self_loop_edge_count); 
     tcase_add_test(tc,test_insert_same_pointer_twice); 
+    tcase_add_test(tc,test_reachable_cycle_with_exit); 
+
+    tcase_add_test(tc,test_insert_char_vertex); 
+    tcase_add_test(tc,test_insert_null_vertices); 
+    tcase_add_test(tc,test_insert_duplicate_vertices);
 
     tcase_add_test(tc,test_duplicate_edges);
     tcase_add_test(tc,test_connect_missing_argument);
