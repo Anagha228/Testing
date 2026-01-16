@@ -37,8 +37,9 @@ static void teardown_graph(void)
     g = NULL;
 }
 
-//TEST 18
-//check if graph_has_cycle returns correctly
+/* ============================================================== */
+//Tests Start
+
 START_TEST(test_graph_has_cycle_true){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -59,11 +60,8 @@ START_TEST(test_graph_has_cycle_true){
     ck_assert(graph_has_cycle(g));
     ck_assert(!graph_has_cycle(NULL));
    
-}
-END_TEST
+}END_TEST
 
-//TEST 19
-//check if graph_has_cycle returns correctly
 START_TEST(test_graph_has_cycle_false){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -83,11 +81,8 @@ START_TEST(test_graph_has_cycle_false){
     ck_assert(!graph_has_cycle(g));
     ck_assert(!graph_has_cycle(NULL));
    
-}
-END_TEST
+}END_TEST
 
-//TEST 18
-//check if graph_has_cycle returns correctly
 START_TEST(test_graph_has_cycle_single){
     int *a = malloc(sizeof(int));
     *a = 20;
@@ -100,8 +95,7 @@ START_TEST(test_graph_has_cycle_single){
     ck_assert(graph_has_cycle(g));
     ck_assert(!graph_has_cycle(NULL));
    
-}
-END_TEST
+}END_TEST
 
 START_TEST(test_graph_has_cycle_indirect) {
     int *a = malloc(sizeof(int));
@@ -118,8 +112,8 @@ START_TEST(test_graph_has_cycle_indirect) {
     graph_connect(g, c, b);
 
     ck_assert(graph_has_cycle(g));
-}
-END_TEST
+
+}END_TEST
 
 START_TEST(test_graph_has_cycle_partial){
 
@@ -139,12 +133,9 @@ START_TEST(test_graph_has_cycle_partial){
     graph_connect(g,c,d);
 
     ck_assert(graph_has_cycle(g));
-}
-END_TEST
 
+}END_TEST
 
-//TEST 24
-//check if graph_has_edge returns correctly
 START_TEST(test_graph_remove){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -170,13 +161,12 @@ START_TEST(test_graph_remove){
     ck_assert_int_eq(graph_remove(g, NULL), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_remove(NULL, c), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_edge_count(g), 0);
-}
-END_TEST
+}END_TEST
 
 Suite *cycleRemove_suite(void)
 {
     // Create a new test suite with a descriptive name
-    Suite *s = suite_create("GraphStarter6");
+    Suite *s = suite_create("cycleRemove");
     
     // Create a test case to group related tests
     TCase *tc = tcase_create("Basics");
@@ -193,7 +183,6 @@ Suite *cycleRemove_suite(void)
     tcase_add_test(tc,test_graph_has_cycle_single);
     tcase_add_test(tc,test_graph_has_cycle_indirect);
     tcase_add_test(tc,test_graph_has_cycle_partial);
-
 
     tcase_add_test(tc,test_graph_remove);
 

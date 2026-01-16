@@ -37,9 +37,9 @@ static void teardown_graph(void)
     g = NULL;
 }
 
+/* ============================================================== */
+//Tests Start
 
-//TEST 10
-//check if graph size returns right things
 START_TEST(test_graph_size){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -53,11 +53,9 @@ START_TEST(test_graph_size){
     ck_assert_int_eq(graph_size(g), 2);
     ck_assert_int_eq(graph_size(NULL), 0);
    
-}
-END_TEST
+}END_TEST
 
-//TEST 11
-//check if graph contains returns correctly
+
 START_TEST(test_graph_contains){
    int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -71,11 +69,8 @@ START_TEST(test_graph_contains){
     ck_assert(!graph_contains(g,b));
     ck_assert(!graph_contains(g,NULL));
    
-}
-END_TEST
+}END_TEST
 
-//TEST 12
-//check if graph outdegree returns correctly
 START_TEST(test_graph_outdegree){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -105,8 +100,7 @@ START_TEST(test_graph_outdegree){
     ck_assert_int_eq(*(int *)neighbors1[1],5);
     ck_assert_int_eq(count, 2);
    
-}
-END_TEST
+}END_TEST
 
 //TEST 13
 //check if graph_has_edge returns correctly
@@ -132,11 +126,8 @@ START_TEST(test_graph_has_edge){
     ck_assert(!graph_has_edge(g, c, NULL));
     ck_assert(!graph_has_edge(NULL, c, b));
    
-}
-END_TEST
+}END_TEST
 
-//TEST 13
-//check if graph_has_edge returns correctly
 START_TEST(test_graph_has_edge_missing){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -148,11 +139,8 @@ START_TEST(test_graph_has_edge_missing){
     ck_assert(!graph_has_edge(g, a, b));
 
    
-}
-END_TEST
+}END_TEST
 
-//TEST 14
-//check if graph_indegree returns correctly
 START_TEST(test_graph_indegree){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -183,8 +171,6 @@ START_TEST(test_graph_indegree){
 }
 END_TEST
 
-//TEST 15
-//check if graph_edge_count returns correctly
 START_TEST(test_graph_edge_count){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -207,14 +193,12 @@ START_TEST(test_graph_edge_count){
     ck_assert_int_eq(graph_edge_count(g), 3);
     ck_assert_int_eq(graph_edge_count(NULL), 0);
    
-}
-END_TEST
-
+}END_TEST
 
 Suite *smallMiscellaneous_suite(void)
 {
     // Create a new test suite with a descriptive name
-    Suite *s = suite_create("GraphStarter3");
+    Suite *s = suite_create("smallMiscellaneous");
     
     // Create a test case to group related tests
     TCase *tc = tcase_create("Basics");

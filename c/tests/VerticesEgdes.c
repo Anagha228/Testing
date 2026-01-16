@@ -36,6 +36,7 @@ static void teardown_graph(void)
     graph_destroy(g);
     g = NULL;
 }
+
 /* ============================================================== */
 //Tests Start
 
@@ -196,10 +197,10 @@ START_TEST(test_insert_100){
 
 }END_TEST
 
-Suite *VerticesEdges_suite(void)
+Suite *verticesEdges_suite(void)
 {
     // Create a new test suite with a descriptive name
-    Suite *s = suite_create("GraphStarter1");
+    Suite *s = suite_create("verticesEdges");
     
     // Create a test case to group related tests
     TCase *tc = tcase_create("Basics");

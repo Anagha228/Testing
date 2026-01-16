@@ -37,8 +37,9 @@ static void teardown_graph(void)
     g = NULL;
 }
 
-//TEST 20
-//check if graph_is_connected returns correctly
+/* ============================================================== */
+//Tests Start
+
 START_TEST(test_graph_is_connected_true){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -54,11 +55,8 @@ START_TEST(test_graph_is_connected_true){
     ck_assert(graph_is_connected(g));
     ck_assert(!graph_is_connected(NULL));
    
-}
-END_TEST
+}END_TEST
 
-//TEST 22
-//check if graph_is_connected returns correctly
 START_TEST(test_graph_is_connected_false){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -75,11 +73,8 @@ START_TEST(test_graph_is_connected_false){
     ck_assert(!graph_is_connected(g));
     ck_assert(!graph_is_connected(NULL));
    
-}
-END_TEST
+}END_TEST
 
-//TEST 22
-//check if graph_is_connected returns correctly
 START_TEST(test_graph_is_connected_false_single){
     int *a = malloc(sizeof(int));
     *a = 20;
@@ -89,11 +84,9 @@ START_TEST(test_graph_is_connected_false_single){
 
     ck_assert(graph_is_connected(g));
    
-}
-END_TEST
+}END_TEST
 
-START_TEST(test_graph_is_connected_multiple_components)
-{
+START_TEST(test_graph_is_connected_multiple_components){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     int *c = malloc(sizeof(int));
@@ -109,12 +102,10 @@ START_TEST(test_graph_is_connected_multiple_components)
     graph_connect(g,c,d);
 
     ck_assert(!graph_is_connected(g));
-}
-END_TEST
+}END_TEST
 
+START_TEST(test_graph_is_connected_respects_first_inserted){
 
-START_TEST(test_graph_is_connected_respects_first_inserted)
-{
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     int *c = malloc(sizeof(int));
@@ -130,12 +121,8 @@ START_TEST(test_graph_is_connected_respects_first_inserted)
     graph_connect(g, b, c);
 
     ck_assert(!graph_is_connected(g));
-}
-END_TEST
+}END_TEST
 
-
-//TEST 23
-//check if graph_has_edge returns correctly
 START_TEST(test_graph_disconnect){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -166,11 +153,9 @@ START_TEST(test_graph_disconnect){
     ck_assert_int_eq(graph_disconnect(g, c, NULL), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_disconnect(NULL, c, b), GRAPH_STATUS_NULL_ARGUMENT);
    
-}
-END_TEST
+}END_TEST
 
-START_TEST(test_graph_disconnect_directed_only)
-{
+START_TEST(test_graph_disconnect_directed_only){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     *a = 1;
@@ -184,10 +169,9 @@ START_TEST(test_graph_disconnect_directed_only)
     ck_assert_int_eq(graph_disconnect(g, a, b), GRAPH_STATUS_OK);
     ck_assert(!graph_has_edge(g, a, b));
     ck_assert(graph_has_edge(g, b, a));
-}
-END_TEST
+}END_TEST
 
-START_TEST(test_graph_disconnect_twice) {
+START_TEST(test_graph_disconnect_twice){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     *a = 1; *b = 2;
@@ -198,11 +182,9 @@ START_TEST(test_graph_disconnect_twice) {
 
     ck_assert_int_eq(graph_disconnect(g, a, b), GRAPH_STATUS_OK);
     ck_assert_int_eq(graph_disconnect(g, a, b), GRAPH_STATUS_NOT_FOUND);
-}
-END_TEST
+}END_TEST
 
-START_TEST(test_graph_disconnect_self_loop)
-{
+START_TEST(test_graph_disconnect_self_loop){
     int *a = malloc(sizeof(int));
     *a = 1;
 
@@ -211,11 +193,9 @@ START_TEST(test_graph_disconnect_self_loop)
 
     ck_assert_int_eq(graph_disconnect(g,a,a), GRAPH_STATUS_OK);
     ck_assert(!graph_has_edge(g,a,a));
-}
-END_TEST
+}END_TEST
 
-START_TEST(test_graph_disconnect_missing_vertex)
-{
+START_TEST(test_graph_disconnect_missing_vertex){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     *a=1; *b=2;
@@ -223,14 +203,12 @@ START_TEST(test_graph_disconnect_missing_vertex)
     graph_insert(g,a);
 
     ck_assert_int_eq(graph_disconnect(g, a, b), GRAPH_STATUS_NOT_FOUND);
-}
-END_TEST
+}END_TEST
 
+Suite *connectDisconnect_suite(void){
 
-Suite *connectDisconnect_suite(void)
-{
     // Create a new test suite with a descriptive name
-    Suite *s = suite_create("GraphStarter5");
+    Suite *s = suite_create("connectDisconnect");
     
     // Create a test case to group related tests
     TCase *tc = tcase_create("Basics");

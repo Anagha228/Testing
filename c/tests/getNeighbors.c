@@ -37,9 +37,9 @@ static void teardown_graph(void)
     g = NULL;
 }
 
+/* ============================================================== */
+//Tests Start
 
-//TEST 7
-//testing if neighbors are correctly displayed 
 START_TEST(test_get_neighbors){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -67,11 +67,8 @@ START_TEST(test_get_neighbors){
     ck_assert_int_eq(*(int *)neighbors[1],10);
     ck_assert_int_eq(count, 2);
 
-}
-END_TEST
+}END_TEST
 
-//TEST 8
-//check if graph_get_neighbors returns graph status not found if payload is missing
 START_TEST(test_get_neighbors_missing_vertices){
     int *a = malloc(sizeof(int));
     *a = 20;
@@ -84,11 +81,8 @@ START_TEST(test_get_neighbors_missing_vertices){
 
     ck_assert_int_eq(graph_get_neighbors(g,a,&neighbors,&count), GRAPH_STATUS_NOT_FOUND);
 
-}
-END_TEST
+}END_TEST
 
-//TEST 9
-//check if graph_get_neighbors returns graph status not found if args are missing
 START_TEST(test_get_neighbors_missing_arg){
     int *a = malloc(sizeof(int));
     *a = 20;
@@ -103,11 +97,8 @@ START_TEST(test_get_neighbors_missing_arg){
     ck_assert_int_eq(graph_get_neighbors(g, a, NULL, &count), GRAPH_STATUS_NULL_ARGUMENT);
 
 
-}
-END_TEST
+}END_TEST
 
-//TEST 8
-//check if graph_get_neighbors returns graph status not found if payload is missing
 START_TEST(test_get_neighbors_0or1_edges){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -131,8 +122,7 @@ START_TEST(test_get_neighbors_0or1_edges){
     ck_assert_int_eq(count, 1);
     ck_assert_int_eq(count1, 0);
 
-}
-END_TEST
+}END_TEST
 
 START_TEST(test_get_neighbors_high_count){
     int n = 100;
@@ -161,7 +151,7 @@ START_TEST(test_get_neighbors_high_count){
 Suite *getNeighbors_suite(void)
 {
     // Create a new test suite with a descriptive name
-    Suite *s = suite_create("GraphStarter2");
+    Suite *s = suite_create("getNeighbors");
     
     // Create a test case to group related tests
     TCase *tc = tcase_create("Basics");

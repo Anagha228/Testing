@@ -4,7 +4,7 @@
 // Forward declaration of the function that creates the test suite
 // This function must be defined in the respective test suite file
 Suite *starter_suite(void);
-Suite *VerticesEdges_suite(void);
+Suite *verticesEdges_suite(void);
 Suite *getNeighbors_suite(void);
 Suite *smallMiscellaneous_suite(void);
 Suite *payloadReachable_suite(void);
@@ -16,7 +16,7 @@ Suite *buggy69_suite(void);
 int main(void) {
     // Array of test suites to run. Add more suites to the array as you write them.
     Suite *suites[] = { starter_suite(), 
-                        VerticesEdges_suite(), 
+                        verticesEdges_suite(), 
                         getNeighbors_suite(), 
                         smallMiscellaneous_suite(),
                         payloadReachable_suite(), 

@@ -36,6 +36,7 @@ static void teardown_graph(void)
     graph_destroy(g);
     g = NULL;
 }
+
 /* ============================================================== */
 //Tests Start
 
@@ -67,11 +68,8 @@ START_TEST(test_graph_get_all_payloads){
     ck_assert_int_eq(graph_get_all_payloads(g,NULL,&count), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_get_all_payloads(g,&payloads,NULL), GRAPH_STATUS_NULL_ARGUMENT);
 
-}
-END_TEST
+}END_TEST
 
-//TEST 16
-//testing if all payloads are correctly displayed  
 START_TEST(test_graph_get_all_payloads_empty){
     
     const void * const *payloads;
@@ -80,11 +78,8 @@ START_TEST(test_graph_get_all_payloads_empty){
     ck_assert_int_eq(graph_get_all_payloads(g,&payloads,&count), GRAPH_STATUS_OK);
     ck_assert_int_eq(count, 0);
 
-}
-END_TEST
+}END_TEST
 
-//TEST 17
-//check if graph_reachable returns correctly
 START_TEST(test_graph_reachable){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -93,7 +88,6 @@ START_TEST(test_graph_reachable){
     *b = 10;
     *c = 5;
     
-    //insert vertices in the graph g
     graph_insert(g, a);
     graph_insert(g, b);
     graph_insert(g, c);
@@ -108,11 +102,8 @@ START_TEST(test_graph_reachable){
     ck_assert(!graph_reachable(g, NULL, a));
     ck_assert(!graph_reachable(NULL, c, b));
    
-}
-END_TEST
+}END_TEST
 
-//TEST 17
-//check if graph_reachable returns correctly
 START_TEST(test_graph_reachable_itself){
     int *a = malloc(sizeof(int));
     *a = 20;
@@ -124,23 +115,20 @@ START_TEST(test_graph_reachable_itself){
  
     ck_assert(graph_reachable(g, a, a));
    
-}
-END_TEST
+}END_TEST
 
-START_TEST(test_graph_reachable_missing_vertex)
-{
+START_TEST(test_graph_reachable_missing_vertex){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     *a=1; *b=2;
 
     graph_insert(g,a);
-
     ck_assert(!graph_reachable(g, a, b));
-}
-END_TEST
 
-START_TEST(test_graph_reachable_cycle_not_target)
-{
+}END_TEST
+
+START_TEST(test_graph_reachable_cycle_not_target){
+
     int *a=malloc(sizeof(int));
     int *b=malloc(sizeof(int));
     int *c=malloc(sizeof(int));
@@ -154,13 +142,13 @@ START_TEST(test_graph_reachable_cycle_not_target)
     graph_connect(g,b,a);
 
     ck_assert(!graph_reachable(g,a,c));
-}
-END_TEST
 
-Suite *payloadReachable_suite(void)
-{
+}END_TEST
+
+Suite *payloadReachable_suite(void){
+
     // Create a new test suite with a descriptive name
-    Suite *s = suite_create("GraphStarter4");
+    Suite *s = suite_create("payloadReachable");
     
     // Create a test case to group related tests
     TCase *tc = tcase_create("Basics");
@@ -171,7 +159,6 @@ Suite *payloadReachable_suite(void)
     tcase_add_checked_fixture(tc, setup_graph, teardown_graph);
 
     // Add individual test functions to the test case    
-
     tcase_add_test(tc,test_graph_get_all_payloads);
     tcase_add_test(tc,test_graph_get_all_payloads_empty);
 
