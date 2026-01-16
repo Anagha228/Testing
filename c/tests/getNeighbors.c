@@ -134,6 +134,29 @@ START_TEST(test_get_neighbors_0or1_edges){
 }
 END_TEST
 
+START_TEST(test_get_neighbors_high_count){
+    int n = 100;
+    int count;
+    const void * const *neighbors;
+    int *a = malloc(sizeof(int));
+    *a = -1;
+
+    graph_insert(g, a);
+
+    /* Insert N neighbor nodes and connect them to center */
+    for (int i = 0; i < n; i++) {
+        int *n = malloc(sizeof(int));
+        *n = i;
+
+        ck_assert_int_eq(graph_insert(g, n), GRAPH_STATUS_OK);
+        ck_assert_int_eq(graph_connect(g, a, n), GRAPH_STATUS_OK);
+    }
+
+    ck_assert_int_eq(graph_get_neighbors(g, a, &neighbors, &count), GRAPH_STATUS_OK);
+    ck_assert_int_eq(count,n);
+
+}END_TEST
+
 
 Suite *getNeighbors_suite(void)
 {
@@ -152,6 +175,7 @@ Suite *getNeighbors_suite(void)
     tcase_add_test(tc,test_get_neighbors_missing_vertices);
     tcase_add_test(tc,test_get_neighbors_missing_arg);
     tcase_add_test(tc,test_get_neighbors_0or1_edges);
+    tcase_add_test(tc,test_get_neighbors_high_count);
 
     
     // Add the test case to the suite

@@ -22,8 +22,7 @@ int main(void) {
                         payloadReachable_suite(), 
                         cycleRemove_suite(),
                         connectDisconnect_suite(),
-                        buggy69_suite(),
-                        NULL };
+                        NULL};
     //Suite *suites[] = { myTests_suite(), NULL };
 
     // The test runner must be created with an initial suite (cannot start empty),

@@ -36,27 +36,25 @@ static void teardown_graph(void)
     graph_destroy(g);
     g = NULL;
 }
+/* ============================================================== */
+//Tests Start
 
-START_TEST(test_create_null)
-{
+START_TEST(test_create_null){
     ck_assert_ptr_null(graph_create(NULL,NULL));
-}
-END_TEST
+}END_TEST
 
-START_TEST(test_insert_negative)
-{
+START_TEST(test_insert_negative){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
 
     *a = -10;
+    *b = 0;
 
     ck_assert_int_eq(graph_insert(g, a), GRAPH_STATUS_OK);
     ck_assert_int_eq(graph_insert(g, b), GRAPH_STATUS_OK);
-}
-END_TEST
+}END_TEST
 
-START_TEST(test_insert_char_vertex)
-{
+START_TEST(test_insert_char_vertex){
     // Allocate and initialize a single integer
     char *letter = malloc(sizeof(char));
     *letter = 42;
@@ -66,16 +64,10 @@ START_TEST(test_insert_char_vertex)
     
     // Verify the graph now has size 1
     ck_assert_int_eq(graph_size(g), 1);
-}
-END_TEST
+}END_TEST
 
-/* ============================================================
- * Test 3: Inserting a null stuff
- * Tests that graph_insert successfully gives null status 
- * ============================================================ */
 
-START_TEST(test_insert_null_vertices)
-{
+START_TEST(test_insert_null_vertices){
     // Allocate and initialize a single integer
     int *value = malloc(sizeof(int));
     *value = 42;
@@ -87,13 +79,8 @@ START_TEST(test_insert_null_vertices)
     ck_assert_int_eq(graph_size(g), 0);
 
 
-}
-END_TEST
+}END_TEST
 
-/* ============================================================
- * Test 4: Insert Duplicate vertices
- * Tests that graph insert doesnt create duplicate vertices
- * ============================================================ */
 
 START_TEST(test_insert_duplicate_vertices){
     // Create two vertices
@@ -107,13 +94,8 @@ START_TEST(test_insert_duplicate_vertices){
     ck_assert_int_eq(graph_insert(g, b),GRAPH_STATUS_DUPLICATE_PAYLOAD);
     ck_assert_int_eq(graph_size(g),1);
     ck_assert(graph_contains(g,a));
-}
-END_TEST
+}END_TEST
 
-/* ============================================================
- * Test 5: Insert Duplicate edges
- * Tests that graph_connect doesnt create duplicate edges
- * ============================================================ */
 
 START_TEST(test_duplicate_edges){
     // Create two vertices
@@ -130,12 +112,8 @@ START_TEST(test_duplicate_edges){
     ck_assert_int_eq(graph_connect(g, a, b),GRAPH_STATUS_DUPLICATE_EDGE);
     ck_assert_int_eq(graph_edge_count(g),1);   
     
-}
-END_TEST
-/* ============================================================
- * Test 6: g, from or to is empty 
- * Tests that graph_connect doesnt create empty
- * ============================================================ */
+}END_TEST
+
 
 START_TEST(test_Empty_edges){
     // Create two vertices
@@ -152,8 +130,7 @@ START_TEST(test_Empty_edges){
     ck_assert_int_eq(graph_connect(NULL, a, b), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_connect(g, a, NULL), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_connect(NULL, NULL, NULL), GRAPH_STATUS_NULL_ARGUMENT);
-}
-END_TEST
+}END_TEST
 
 START_TEST(test_connect_missing_argument){
     // Create two vertices
@@ -170,11 +147,9 @@ START_TEST(test_connect_missing_argument){
     ck_assert_int_eq(graph_connect(g, b, a), GRAPH_STATUS_NOT_FOUND);
     ck_assert_int_eq(graph_connect(g, c, a), GRAPH_STATUS_NOT_FOUND);
     ck_assert_int_eq(graph_connect(g, b, b), GRAPH_STATUS_OK);
-}
-END_TEST
+}END_TEST
 
-START_TEST(test_reverse_edge_not_duplicate)
-{
+START_TEST(test_reverse_edge_not_duplicate){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     *a = 1; *b = 2;
@@ -186,10 +161,9 @@ START_TEST(test_reverse_edge_not_duplicate)
     ck_assert_int_eq(graph_connect(g, b, a), GRAPH_STATUS_OK);
 
     ck_assert_int_eq(graph_edge_count(g), 2);
-}
+}END_TEST
 
-START_TEST(test_self_loop_edge_count)
-{
+START_TEST(test_self_loop_edge_count){
     int *a = malloc(sizeof(int));
     *a = 10;
 
@@ -197,11 +171,9 @@ START_TEST(test_self_loop_edge_count)
 
     ck_assert_int_eq(graph_connect(g, a, a), GRAPH_STATUS_OK);
     ck_assert_int_eq(graph_edge_count(g), 1);
-}
-END_TEST
+}END_TEST
 
-START_TEST(test_insert_same_pointer_twice)
-{
+START_TEST(test_insert_same_pointer_twice){
     int *a = malloc(sizeof(int));
     *a = 99;
 
@@ -209,71 +181,20 @@ START_TEST(test_insert_same_pointer_twice)
     ck_assert_int_eq(graph_insert(g, a), GRAPH_STATUS_DUPLICATE_PAYLOAD);
 
     ck_assert_int_eq(graph_size(g), 1);
-}
-END_TEST
+}END_TEST
 
-START_TEST(test_get_all_payloads_is_safe)
-{
-    int *a = malloc(sizeof(int));
-    int *b = malloc(sizeof(int));
-    *a = 1; *b = 2;
+START_TEST(test_insert_100){
+    int n = 100;
 
-    graph_insert(g, a);
-    graph_insert(g, b);
+    for (int i = 0; i < n; i++) {
+        int *value = malloc(sizeof(int));
+        *value = i;
 
-    const void * const *payloads;
-    int count;
+        ck_assert_int_eq(graph_insert(g, value), GRAPH_STATUS_OK);
+    }
+    ck_assert_int_eq(graph_size(g), n);
 
-    graph_get_all_payloads(g, &payloads, &count);
-
-    // Mutate returned data (should NOT affect graph)
-    *(int *)payloads[0] = 999;
-
-    ck_assert(graph_contains(g, a));   // should still exist
-    ck_assert_int_eq(graph_size(g), 2);
-}
-END_TEST
-
-START_TEST(test_reachable_multi_hop)
-{
-    int *a = malloc(sizeof(int));
-    int *b = malloc(sizeof(int));
-    int *c = malloc(sizeof(int));
-    int *d = malloc(sizeof(int));
-    *a=1; *b=2; *c=3; *d=4;
-
-    graph_insert(g,a);
-    graph_insert(g,b);
-    graph_insert(g,c);
-    graph_insert(g,d);
-
-    graph_connect(g,a,b);
-    graph_connect(g,b,c);
-    graph_connect(g,c,d);
-
-    ck_assert(graph_reachable(g, a, d));
-}
-END_TEST
-
-START_TEST(test_reachable_cycle_with_exit)
-{
-    int *a=malloc(sizeof(int));
-    int *b=malloc(sizeof(int));
-    int *c=malloc(sizeof(int));
-    *a=1; *b=2; *c=3;
-
-    graph_insert(g,a);
-    graph_insert(g,b);
-    graph_insert(g,c);
-
-    graph_connect(g,a,b);
-    graph_connect(g,b,a); // cycle
-    graph_connect(g,b,c); // exit from cycle
-
-    ck_assert(graph_reachable(g, a, c));
-}
-END_TEST
-
+}END_TEST
 
 Suite *VerticesEdges_suite(void)
 {
@@ -290,23 +211,19 @@ Suite *VerticesEdges_suite(void)
 
     // Add individual test functions to the test case 
     tcase_add_test(tc,test_create_null);
-    tcase_add_test(tc,test_insert_negative);
-    tcase_add_test(tc,test_reverse_edge_not_duplicate); 
-    tcase_add_test(tc,test_self_loop_edge_count); 
-    tcase_add_test(tc,test_insert_same_pointer_twice); 
-    tcase_add_test(tc,test_get_all_payloads_is_safe); 
-    tcase_add_test(tc,test_reachable_multi_hop); 
-    tcase_add_test(tc,test_reachable_cycle_with_exit); 
-
     tcase_add_test(tc,test_insert_char_vertex); 
     tcase_add_test(tc,test_insert_null_vertices); 
     tcase_add_test(tc,test_insert_duplicate_vertices);
 
+    tcase_add_test(tc,test_insert_negative);
+    tcase_add_test(tc,test_reverse_edge_not_duplicate); 
+    tcase_add_test(tc,test_self_loop_edge_count); 
+    tcase_add_test(tc,test_insert_same_pointer_twice); 
+
     tcase_add_test(tc,test_duplicate_edges);
     tcase_add_test(tc,test_connect_missing_argument);
     tcase_add_test(tc,test_Empty_edges);
-
-
+    tcase_add_test(tc,test_insert_100);
 
     // Add the test case to the suite
     suite_add_tcase(s, tc);

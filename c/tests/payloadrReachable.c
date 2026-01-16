@@ -36,10 +36,9 @@ static void teardown_graph(void)
     graph_destroy(g);
     g = NULL;
 }
+/* ============================================================== */
+//Tests Start
 
-
-//TEST 16
-//testing if all payloads are correctly displayed  
 START_TEST(test_graph_get_all_payloads){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
