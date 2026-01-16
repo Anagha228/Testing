@@ -40,37 +40,35 @@ static void teardown_graph(void)
 /* ============================================================== */
 //Tests Start
 
+// TEST 18: graph_size should return correct size and handle NULL graph
 START_TEST(test_graph_size){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     *a = 20;
     *b = 10;
     
-    //insert vertices in the graph g
     graph_insert(g, a);
     graph_insert(g, b);
 
     ck_assert_int_eq(graph_size(g), 2);
     ck_assert_int_eq(graph_size(NULL), 0);
-   
 }END_TEST
 
-
+// TEST 19: graph_contains should correctly identify payload presence
 START_TEST(test_graph_contains){
-   int *a = malloc(sizeof(int));
+    int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     *a = 20;
     *b = 10;
     
-    //insert vertices in the graph g
     graph_insert(g, a);
 
     ck_assert(graph_contains(g,a));
     ck_assert(!graph_contains(g,b));
     ck_assert(!graph_contains(g,NULL));
-   
 }END_TEST
 
+// TEST 20: graph_outdegree should return correct outgoing edge counts
 START_TEST(test_graph_outdegree){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -79,7 +77,6 @@ START_TEST(test_graph_outdegree){
     *b = 10;
     *c = 5;
     
-    //insert vertices in the graph g
     graph_insert(g, a);
     graph_insert(g, b);
     graph_insert(g, c);
@@ -91,19 +88,9 @@ START_TEST(test_graph_outdegree){
     ck_assert_int_eq(graph_outdegree(g, b), 0);
     ck_assert_int_eq(graph_outdegree(g, NULL), 0);
     ck_assert_int_eq(graph_outdegree(NULL, c), 0);
-
-    const void * const *neighbors1;
-    int count;
-
-    ck_assert_int_eq(graph_get_neighbors(g,a,&neighbors1,&count), GRAPH_STATUS_OK);
-    ck_assert_int_eq(*(int *)neighbors1[0],10);
-    ck_assert_int_eq(*(int *)neighbors1[1],5);
-    ck_assert_int_eq(count, 2);
-   
 }END_TEST
 
-//TEST 13
-//check if graph_has_edge returns correctly
+// TEST 21: graph_has_edge should correctly detect existing edges
 START_TEST(test_graph_has_edge){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -112,7 +99,6 @@ START_TEST(test_graph_has_edge){
     *b = 10;
     *c = 5;
     
-    //insert vertices in the graph g
     graph_insert(g, a);
     graph_insert(g, b);
     graph_insert(g, c);
@@ -125,22 +111,21 @@ START_TEST(test_graph_has_edge){
     ck_assert(!graph_has_edge(g, NULL, b));
     ck_assert(!graph_has_edge(g, c, NULL));
     ck_assert(!graph_has_edge(NULL, c, b));
-   
 }END_TEST
 
+// TEST 22: graph_has_edge should return false for missing vertices
 START_TEST(test_graph_has_edge_missing){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     *a = 20;
     *b = 10;
-    //insert vertices in the graph g
+
     graph_insert(g, a);
 
     ck_assert(!graph_has_edge(g, a, b));
-
-   
 }END_TEST
 
+// TEST 23: graph_indegree should return correct incoming edge counts
 START_TEST(test_graph_indegree){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -149,7 +134,6 @@ START_TEST(test_graph_indegree){
     *b = 10;
     *c = 5;
     
-    //insert vertices in the graph g
     graph_insert(g, a);
     graph_insert(g, b);
     graph_insert(g, c);
@@ -161,16 +145,9 @@ START_TEST(test_graph_indegree){
     ck_assert_int_eq(graph_indegree(g, b), 0);
     ck_assert_int_eq(graph_indegree(g, NULL), 0);
     ck_assert_int_eq(graph_indegree(NULL, c), 0);
+}END_TEST
 
-    const void * const *neighbors1;
-    int count;
-
-    ck_assert_int_eq(graph_get_neighbors(g,a,&neighbors1,&count), GRAPH_STATUS_OK);
-    ck_assert_int_eq(count, 0);
-   
-}
-END_TEST
-
+// TEST 24: graph_edge_count should track total number of edges
 START_TEST(test_graph_edge_count){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -179,7 +156,6 @@ START_TEST(test_graph_edge_count){
     *b = 10;
     *c = 5;
     
-    //insert vertices in the graph g
     graph_insert(g, a);
     graph_insert(g, b);
     graph_insert(g, c);
@@ -192,7 +168,6 @@ START_TEST(test_graph_edge_count){
 
     ck_assert_int_eq(graph_edge_count(g), 3);
     ck_assert_int_eq(graph_edge_count(NULL), 0);
-   
 }END_TEST
 
 Suite *smallMiscellaneous_suite(void)

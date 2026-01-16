@@ -40,10 +40,12 @@ static void teardown_graph(void)
 /* ============================================================== */
 //Tests Start
 
+// TEST 1: graph_create should return NULL when passed NULL callbacks
 START_TEST(test_create_null){
     ck_assert_ptr_null(graph_create(NULL,NULL));
 }END_TEST
 
+// TEST 2: graph_insert should allow negative integer payloads
 START_TEST(test_insert_negative){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -55,51 +57,41 @@ START_TEST(test_insert_negative){
     ck_assert_int_eq(graph_insert(g, b), GRAPH_STATUS_OK);
 }END_TEST
 
+// TEST 3: graph_insert should accept non-integer payload types
 START_TEST(test_insert_char_vertex){
-    // Allocate and initialize a single integer
     char *letter = malloc(sizeof(char));
     *letter = 42;
  
-    // Insert the vertex and verify success
     ck_assert_int_eq(graph_insert(g, letter), GRAPH_STATUS_OK);
-    
-    // Verify the graph now has size 1
     ck_assert_int_eq(graph_size(g), 1);
 }END_TEST
 
-
+// TEST 4: graph_insert should reject NULL graph or NULL payload
 START_TEST(test_insert_null_vertices){
-    // Allocate and initialize a single integer
     int *value = malloc(sizeof(int));
     *value = 42;
  
-    // Insert the vertex and verify null
     ck_assert_int_eq(graph_insert(NULL, value), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_insert(g, NULL), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_insert(NULL, NULL), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_size(g), 0);
-
-
 }END_TEST
 
-
+// TEST 5: graph_insert should reject duplicate payload values
 START_TEST(test_insert_duplicate_vertices){
-    // Create two vertices
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     *a = 20;
     *b = 20;
     
-    // Insert both vertices into the graph
     ck_assert_int_eq(graph_insert(g, a),GRAPH_STATUS_OK);
     ck_assert_int_eq(graph_insert(g, b),GRAPH_STATUS_DUPLICATE_PAYLOAD);
     ck_assert_int_eq(graph_size(g),1);
     ck_assert(graph_contains(g,a));
 }END_TEST
 
-
+// TEST 6: graph_connect should reject duplicate edges
 START_TEST(test_duplicate_edges){
-    // Create two vertices
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     *a = 20;
@@ -108,16 +100,13 @@ START_TEST(test_duplicate_edges){
     graph_insert(g, a);
     graph_insert(g, b);
 
-    // Insert both vertices into the graph
     ck_assert_int_eq(graph_connect(g, a, b), GRAPH_STATUS_OK);
     ck_assert_int_eq(graph_connect(g, a, b),GRAPH_STATUS_DUPLICATE_EDGE);
     ck_assert_int_eq(graph_edge_count(g),1);   
-    
 }END_TEST
 
-
+// TEST 7: graph_connect should reject NULL arguments
 START_TEST(test_Empty_edges){
-    // Create two vertices
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     *a = 20;
@@ -126,15 +115,14 @@ START_TEST(test_Empty_edges){
     graph_insert(g, a);
     graph_insert(g, b);
 
-    // Insert both vertices into the graph
     ck_assert_int_eq(graph_connect(g, NULL, b), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_connect(NULL, a, b), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_connect(g, a, NULL), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_connect(NULL, NULL, NULL), GRAPH_STATUS_NULL_ARGUMENT);
 }END_TEST
 
+// TEST 8: graph_connect should fail if either vertex is missing
 START_TEST(test_connect_missing_argument){
-    // Create two vertices
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     int *c = malloc(sizeof(int));
@@ -150,6 +138,7 @@ START_TEST(test_connect_missing_argument){
     ck_assert_int_eq(graph_connect(g, b, b), GRAPH_STATUS_OK);
 }END_TEST
 
+// TEST 9: reverse edges should be treated as distinct edges
 START_TEST(test_reverse_edge_not_duplicate){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -164,6 +153,7 @@ START_TEST(test_reverse_edge_not_duplicate){
     ck_assert_int_eq(graph_edge_count(g), 2);
 }END_TEST
 
+// TEST 10: self-loop should count as a single edge
 START_TEST(test_self_loop_edge_count){
     int *a = malloc(sizeof(int));
     *a = 10;
@@ -174,6 +164,7 @@ START_TEST(test_self_loop_edge_count){
     ck_assert_int_eq(graph_edge_count(g), 1);
 }END_TEST
 
+// TEST 11: inserting the same pointer twice should be rejected
 START_TEST(test_insert_same_pointer_twice){
     int *a = malloc(sizeof(int));
     *a = 99;
@@ -184,6 +175,7 @@ START_TEST(test_insert_same_pointer_twice){
     ck_assert_int_eq(graph_size(g), 1);
 }END_TEST
 
+// TEST 12: graph_insert should handle large numbers of vertices
 START_TEST(test_insert_100){
     int n = 100;
 
@@ -194,8 +186,8 @@ START_TEST(test_insert_100){
         ck_assert_int_eq(graph_insert(g, value), GRAPH_STATUS_OK);
     }
     ck_assert_int_eq(graph_size(g), n);
-
 }END_TEST
+
 
 Suite *verticesEdges_suite(void)
 {

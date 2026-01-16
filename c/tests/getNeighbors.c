@@ -40,6 +40,7 @@ static void teardown_graph(void)
 /* ============================================================== */
 //Tests Start
 
+// TEST 13: graph_get_neighbors should return correct neighbors
 START_TEST(test_get_neighbors){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
@@ -48,16 +49,13 @@ START_TEST(test_get_neighbors){
     *b = 30;
     *c = 10;
 
-    //insert vertices in the graph g
     graph_insert(g, a);
     graph_insert(g, b);
     graph_insert(g, c);
 
-    //connect a->b and b->c
     graph_connect(g, a, b);
     graph_connect(g, a, c);
     
-    //now lets check neibours with the graph_get_neighbors func
     const void * const *neighbors;
     int count; 
     
@@ -66,28 +64,24 @@ START_TEST(test_get_neighbors){
     ck_assert_int_eq(*(int *)neighbors[0],30);
     ck_assert_int_eq(*(int *)neighbors[1],10);
     ck_assert_int_eq(count, 2);
-
 }END_TEST
 
+// TEST 14: graph_get_neighbors should fail if vertex is missing
 START_TEST(test_get_neighbors_missing_vertices){
     int *a = malloc(sizeof(int));
     *a = 20;
-    //insert vertices in the graph g
-    
-    //now lets check neibours with the graph_get_neighbors func
+
     const void * const *neighbors;
     int count; 
 
-
     ck_assert_int_eq(graph_get_neighbors(g,a,&neighbors,&count), GRAPH_STATUS_NOT_FOUND);
-
 }END_TEST
 
+// TEST 15: graph_get_neighbors should reject NULL arguments
 START_TEST(test_get_neighbors_missing_arg){
     int *a = malloc(sizeof(int));
     *a = 20;
 
-    //now lets check neibours with the graph_get_neighbors func
     const void * const *neighbors;
     int count=0; 
 
@@ -95,22 +89,20 @@ START_TEST(test_get_neighbors_missing_arg){
     ck_assert_int_eq(graph_get_neighbors(g,NULL,&neighbors,&count), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_get_neighbors(NULL,a,&neighbors,&count), GRAPH_STATUS_NULL_ARGUMENT);
     ck_assert_int_eq(graph_get_neighbors(g, a, NULL, &count), GRAPH_STATUS_NULL_ARGUMENT);
-
-
 }END_TEST
 
+// TEST 16: graph_get_neighbors should handle vertices with 0 or 1 outgoing edge
 START_TEST(test_get_neighbors_0or1_edges){
     int *a = malloc(sizeof(int));
     int *b = malloc(sizeof(int));
     *a = 20;
     *b = 50;
-    //insert vertices in the graph g
+
     graph_insert(g, a);
     graph_insert(g, b);
 
     graph_connect(g, a, b);
 
-    //now lets check neibours with the graph_get_neighbors func
     const void * const *neighbors1;
     const void * const *neighbors2;
     int count; 
@@ -121,9 +113,9 @@ START_TEST(test_get_neighbors_0or1_edges){
     ck_assert_int_eq(*(int *)neighbors1[0],50);
     ck_assert_int_eq(count, 1);
     ck_assert_int_eq(count1, 0);
-
 }END_TEST
 
+// TEST 17: graph_get_neighbors should handle high neighbor counts
 START_TEST(test_get_neighbors_high_count){
     int n = 100;
     int count;
@@ -133,7 +125,6 @@ START_TEST(test_get_neighbors_high_count){
 
     graph_insert(g, a);
 
-    /* Insert N neighbor nodes and connect them to center */
     for (int i = 0; i < n; i++) {
         int *n = malloc(sizeof(int));
         *n = i;
@@ -144,9 +135,7 @@ START_TEST(test_get_neighbors_high_count){
 
     ck_assert_int_eq(graph_get_neighbors(g, a, &neighbors, &count), GRAPH_STATUS_OK);
     ck_assert_int_eq(count,n);
-
 }END_TEST
-
 
 Suite *getNeighbors_suite(void)
 {
