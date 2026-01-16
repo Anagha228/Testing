@@ -53,6 +53,7 @@ START_TEST(test_graph_is_connected_true){
     graph_connect(g, a, b);
 
     ck_assert(graph_is_connected(g));
+    ck_assert(!graph_is_connected(NULL));
 }END_TEST
 
 // TEST 38: graph_is_connected should return false for disconnected graph
