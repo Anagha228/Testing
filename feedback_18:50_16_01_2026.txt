@@ -1,0 +1,117 @@
+Evaluation of akulka01 for A0
+
+
+********************
+ *Grading Summary*
+ ********************
+
+Correct: 18/21.0
+Buggy_1: 9.0/10.0
+Buggy_2: 9.0/10.0
+Buggy_3: 10.0/10.0
+Buggy_4: 10.0/10.0
+Buggy_5: 10.0/10.0
+Buggy_6: 10.0/10.0
+Buggy_7: 0/10.0
+Buggy_8: 10.0/10.0
+Buggy_9: 10.0/10.0
+Total Score (before penalty): 86.1/100
+Late penalty: -0 mark(s). Adjusted grade: 86.1/100
+
+********************
+ *Grading Details*
+ ********************
+
+**************************************
+**Variant**: Correct Library
+Activated 18 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+100%: Checks: 48, Failures: 0, Errors: 0
+
+**************************************
+**Variant**: Buggy Library 1
+Activated 17 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+95%: Checks: 48, Failures: 2, Errors: 0
+tests/VerticesEgdes.c:88:F:Basics:test_insert_duplicate_vertices:0: Assertion 'graph_insert(g, b) == GRAPH_STATUS_DUPLICATE_PAYLOAD' failed: graph_insert(g, b) == 0, GRAPH_STATUS_DUPLICATE_PAYLOAD == 2
+tests/VerticesEgdes.c:173:F:Basics:test_insert_same_pointer_twice:0: Assertion 'graph_insert(g, a) == GRAPH_STATUS_DUPLICATE_PAYLOAD' failed: graph_insert(g, a) == 0, GRAPH_STATUS_DUPLICATE_PAYLOAD == 2
+
+**************************************
+**Variant**: Buggy Library 2
+Activated 17 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+97%: Checks: 48, Failures: 1, Errors: 0
+tests/VerticesEgdes.c:104:F:Basics:test_duplicate_edges:0: Assertion 'graph_connect(g, a, b) == GRAPH_STATUS_DUPLICATE_EDGE' failed: graph_connect(g, a, b) == 0, GRAPH_STATUS_DUPLICATE_EDGE == 3
+
+**************************************
+**Variant**: Buggy Library 3
+Activated 18 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+91%: Checks: 48, Failures: 4, Errors: 0
+tests/getNeighbors.c:66:F:Basics:test_get_neighbors:0: Assertion 'count == 2' failed: count == 3, 2 == 2
+tests/getNeighbors.c:114:F:Basics:test_get_neighbors_0or1_edges:0: Assertion 'count == 1' failed: count == 2, 1 == 1
+tests/getNeighbors.c:137:F:Basics:test_get_neighbors_high_count:0: Assertion 'count == n' failed: count == 101, n == 100
+tests/smallMiscellaneous.c:87:F:Basics:test_graph_outdegree:0: Assertion 'graph_outdegree(g, a) == 2' failed: graph_outdegree(g, a) == 3, 2 == 2
+
+**************************************
+**Variant**: Buggy Library 4
+Activated 18 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+97%: Checks: 48, Failures: 1, Errors: 0
+tests/getNeighbors.c:64:F:Basics:test_get_neighbors:0: Assertion '*(int *)neighbors[0] == 30' failed: *(int *)neighbors[0] == 10, 30 == 30
+
+**************************************
+**Variant**: Buggy Library 5
+Activated 18 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+95%: Checks: 48, Failures: 2, Errors: 0
+tests/getNeighbors.c:64:F:Basics:test_get_neighbors:0: Assertion '*(int *)neighbors[0] == 30' failed: *(int *)neighbors[0] == 20, 30 == 30
+tests/getNeighbors.c:113:F:Basics:test_get_neighbors_0or1_edges:0: Assertion '*(int *)neighbors1[0] == 50' failed: *(int *)neighbors1[0] == 20, 50 == 50
+
+**************************************
+**Variant**: Buggy Library 6
+Activated 18 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+97%: Checks: 48, Failures: 1, Errors: 0
+tests/VerticesEgdes.c:188:F:Basics:test_insert_100:0: Assertion 'graph_size(g) == n' failed: graph_size(g) == 190, n == 100
+
+**************************************
+**Variant**: Buggy Library 7
+Activated 18 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+100%: Checks: 48, Failures: 0, Errors: 0
+
+**************************************
+**Variant**: Buggy Library 8
+Activated 18 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+97%: Checks: 48, Failures: 1, Errors: 0
+tests/smallMiscellaneous.c:67:F:Basics:test_graph_contains:0: Assertion '!graph_contains(g,b)' failed
+
+**************************************
+**Variant**: Buggy Library 9
+Activated 18 out of 21 possible checkpoints.
+   ---
+Output from running tests
+Running suite(s): GraphStarter
+97%: Checks: 48, Failures: 1, Errors: 0
+tests/getNeighbors.c:137:F:Basics:test_get_neighbors_high_count:0: Assertion 'count == n' failed: count == 4, n == 100
+
