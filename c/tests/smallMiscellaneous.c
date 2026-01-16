@@ -88,6 +88,14 @@ START_TEST(test_graph_outdegree){
     ck_assert_int_eq(graph_outdegree(g, b), 0);
     ck_assert_int_eq(graph_outdegree(g, NULL), 0);
     ck_assert_int_eq(graph_outdegree(NULL, c), 0);
+    const void * const *neighbors1;
+    int count;
+
+    ck_assert_int_eq(graph_get_neighbors(g,a,&neighbors1,&count), GRAPH_STATUS_OK);
+    ck_assert_int_eq(*(int *)neighbors1[0],10);
+    ck_assert_int_eq(*(int *)neighbors1[1],5);
+    ck_assert_int_eq(count, 2);
+
 }END_TEST
 
 // TEST 21: graph_has_edge should correctly detect existing edges
@@ -145,6 +153,13 @@ START_TEST(test_graph_indegree){
     ck_assert_int_eq(graph_indegree(g, b), 0);
     ck_assert_int_eq(graph_indegree(g, NULL), 0);
     ck_assert_int_eq(graph_indegree(NULL, c), 0);
+
+    const void * const *neighbors1;
+    int count;
+
+    ck_assert_int_eq(graph_get_neighbors(g,a,&neighbors1,&count), GRAPH_STATUS_OK);
+    ck_assert_int_eq(count, 0);
+
 }END_TEST
 
 // TEST 24: graph_edge_count should track total number of edges
